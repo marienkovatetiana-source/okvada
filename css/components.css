@@ -1688,7 +1688,7 @@ button.arrow-circle::after {
 }
 
 @media screen and (max-width: 767px) {
-  .faq__btn { gap: var(--space-xs); }
+  .faq__btn { gap: 0; }
 }
 
 .faq__minus,
