@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 // Мульти-страничный сайт: каждая html — отдельная точка входа.
 const pages = ['index', 'about', 'services', 'careers', 'contact', 'thank-you', 'legal', 'terms', 'privacy', '404'];
 // Немецкие страницы (собирает npm run de)
-const dePages = ['index'];
+const dePages = pages;
 
 export default defineConfig({
   base: './',
