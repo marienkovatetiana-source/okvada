@@ -6,6 +6,9 @@
 <title>Page not found — Okvada</title>
 <meta name="description" content="The page you are looking for has moved or no longer exists.">
 <meta name="robots" content="noindex, follow">
+<script>
+  if (/\/de\/[^/]*$/.test(location.pathname) && !location.pathname.endsWith('404.html')) location.replace('404.html');
+</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">

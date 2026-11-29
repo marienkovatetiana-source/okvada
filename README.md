@@ -45,6 +45,7 @@ Plain HTML, CSS and JavaScript. Vite is used only to bundle and minify; there is
 ```bash
 npm install
 npm run dev      # development server
+npm run de       # rebuild the German pages in de/
 npm run build    # production build into dist/
 npm run preview  # serve dist/ locally
 ```
@@ -62,5 +63,5 @@ docs/       design decisions, token notes, component states (in Russian)
 ## Notes
 
 - This is a design and front-end showcase. The contact form validates and shows its states (sending, error, failed, success) but does not send anything.
-- The language switcher shows EN / DE, but only the English version exists. A German version is planned.
+- The German version (`de/`) is generated from the English pages with `npm run de` and is still awaiting a native speaker's review (hidden from search engines until then).
 - Cookie and analytics settings are interface only; no analytics are loaded.
