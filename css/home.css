@@ -1434,6 +1434,7 @@
 
 .live-strip__status {
   overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 

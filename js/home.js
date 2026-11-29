@@ -291,7 +291,7 @@ if (adv) {
   });
 
   const SWIPE_MIN = 40;
-  [photoStage, panel].forEach((area) => {
+  [adv.querySelector('.adv__body')].forEach((area) => {
     let startX = 0;
     let startY = 0;
     area.classList.add('adv__swipe');
@@ -306,6 +306,26 @@ if (adv) {
       select(current + (dx < 0 ? 1 : -1), true);
     }, { passive: true });
   });
+
+  // Высота текста у вкладок разная: держим самую большую, чтобы страница не прыгала.
+  function lockPanelHeight() {
+    const probe = panel.cloneNode(true);
+    probe.removeAttribute('id');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = `position:absolute;visibility:hidden;min-height:0;height:auto;width:${panel.offsetWidth}px`;
+    panel.parentElement.appendChild(probe);
+    const heights = ADVANTAGES.map((data) => {
+      probe.querySelector('[data-adv-title]').innerHTML = data.title.map((line) => `<span>${line}</span>`).join('');
+      probe.querySelector('[data-adv-bullets]').innerHTML = data.bullets.map((item) => `<li>${item}</li>`).join('');
+      return probe.offsetHeight;
+    });
+    probe.remove();
+    panel.style.minHeight = `${Math.max(...heights)}px`;
+  }
+
+  lockPanelHeight();
+  window.addEventListener('resize', lockPanelHeight);
+  if (document.fonts) document.fonts.ready.then(lockPanelHeight);
 
   adv.querySelector('[data-adv-prev]').addEventListener('click', () => select(current - 1, true));
   adv.querySelector('[data-adv-next]').addEventListener('click', () => select(current + 1, true));
