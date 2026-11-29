@@ -1824,13 +1824,23 @@
   .hero__band {
     top: auto;
     bottom: 0;
+    border-radius: 0;
   }
 
+  /* Буквы от края до края: ширина рисунка слова = 2.979em (Barlow 900),
+     слева у «o» пустое поле 0.022em; низ букв = низ hero, дальше сразу About. */
   .hero__word {
-    top: calc(100% - 30px - 19.84cqw);
+    left: -0.74cqw;
+    top: calc(100% - 26.45cqw);
+    font-size: 33.57cqw;
+    transform: none;
   }
 
   @supports not (width: 1cqw) {
-    .hero__word { top: calc(100% - 30px - min(19.84vw, 285.7px)); }
+    .hero__word {
+      left: -0.74vw;
+      top: calc(100% - 26.45vw);
+      font-size: 33.57vw;
+    }
   }
 }

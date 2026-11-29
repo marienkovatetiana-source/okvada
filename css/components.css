@@ -1925,3 +1925,18 @@ button.arrow-circle::after {
     display: none;
   }
 }
+
+/* «Settings» в cookie-баннере: зона нажатия 44 px невидимо */
+.cookie-banner .text-btn {
+  position: relative;
+}
+
+.cookie-banner .text-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-hit);
+  transform: translateY(-50%);
+}
