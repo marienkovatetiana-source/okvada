@@ -233,9 +233,10 @@
   .hero__fade-left { width: 220px; }
   .hero__fade-top { height: 140px; }
   .hero__band { top: 520px; height: 240px; border-radius: 0 0 28px 28px; }
-  .hero__word { top: calc(760px - 19.282cqw); }
+  /* буквы целиком внутри hero: строка 0.76 × 31.1cqw плюс выступ букв ниже строки */
+  .hero__word { top: calc(760px - 25.6cqw); }
   @supports not (width: 1cqw) {
-    .hero__word { top: calc(760px - min(19.282vw, 277.7px)); }
+    .hero__word { top: calc(760px - 25.6vw); }
   }
   .hero__copy { gap: var(--space-lg); padding-top: 140px; }
   .hero__live { top: 420px; right: var(--gutter); }
