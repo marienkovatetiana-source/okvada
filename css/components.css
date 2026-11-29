@@ -150,6 +150,43 @@ button.arrow-circle::after {
   transform: translate(-50%, -50%);
 }
 
+/* Одиночные текстовые ссылки и кнопки: зона нажатия 44 px невидимо */
+.logo,
+.faq__btn,
+.breadcrumbs__item a,
+.sales-contact a,
+.data-card__row a,
+.final-cta__contact a,
+.roles__email a,
+.apply__call a,
+.manager__row a,
+.ty-manager__phone,
+.form-alert a,
+.lead-form__link {
+  position: relative;
+}
+
+.logo::after,
+.faq__btn::after,
+.breadcrumbs__item a::after,
+.sales-contact a::after,
+.data-card__row a::after,
+.final-cta__contact a::after,
+.roles__email a::after,
+.apply__call a::after,
+.manager__row a::after,
+.ty-manager__phone::after,
+.form-alert a::after,
+.lead-form__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-hit);
+  transform: translateY(-50%);
+}
+
 /* Зона нажатия 44 px — невидимо, без изменения размера (визуально 40) */
 .link-arrow::after {
   content: "";
@@ -634,6 +671,8 @@ button.arrow-circle::after {
 .mobile-menu.is-open {
   transform: none;
   visibility: visible;
+  /* visibility меняется сразу, иначе focus() не сработает */
+  transition: transform var(--duration-slow) var(--ease);
 }
 
 .mobile-menu__top {
@@ -1148,6 +1187,7 @@ button.arrow-circle::after {
 .sheet.is-open {
   transform: none;
   visibility: visible;
+  transition: transform var(--duration-slow) var(--ease);
 }
 
 .sheet__top {
@@ -1297,6 +1337,7 @@ button.arrow-circle::after {
   .sheet.is-open {
     opacity: 1;
     transform: translate(-50%, -50%);
+    transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
   }
 
   .consent-row {

@@ -30,6 +30,7 @@ if (leadForm) {
   function setConsentError(hasError) {
     consent.classList.toggle('is-error', hasError);
     consentInput.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+    document.querySelector('#lf-consent-error').hidden = !hasError;
   }
 
   function validate() {

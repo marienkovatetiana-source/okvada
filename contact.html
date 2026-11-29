@@ -216,11 +216,14 @@
           <textarea class="field__control field__control--textarea" id="lf-message" name="message" placeholder="What do you need to move, how often, which routes…" maxlength="500"></textarea>
         </div>
 
+        <div class="field">
         <label class="checkbox lead-form__consent" data-consent>
-          <input type="checkbox" name="consent" required>
+          <input type="checkbox" name="consent" required aria-describedby="lf-consent-error">
           <span class="checkbox__box" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#i-check"></use></svg></span>
           <span>I agree that Okvada processes my data to reply to my message. <a class="lead-form__link" href="privacy.html">Privacy policy</a></span>
         </label>
+          <p class="field__error" id="lf-consent-error" hidden>Tick the box to agree before sending.</p>
+        </div>
 
         <div class="form-alert" role="alert" hidden data-form-alert>
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-circle-alert"></use></svg>

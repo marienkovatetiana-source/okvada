@@ -97,6 +97,12 @@
   pointer-events: none;
 }
 
+/* Сам select тоже 44 px, вёрстка не сдвигается */
+.doc-toc__select select {
+  min-height: var(--size-hit);
+  margin-block: calc(-1 * var(--space-sm));
+}
+
 .doc-toc__arrow {
   position: absolute;
   top: 50%;

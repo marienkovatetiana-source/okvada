@@ -1750,3 +1750,43 @@
     }
   }
 }
+
+/* Пилюли табов (до desktop): зона нажатия 44 px при высоте 38.
+   Линию прогресса обрезаем clip-path, чтобы убрать overflow: hidden у таба. */
+@media screen and (max-width: 1199px) {
+  .tab {
+    overflow: visible;
+  }
+
+  .tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: var(--size-hit);
+    transform: translateY(-50%);
+  }
+
+  .tab__progress {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(to top, var(--color-teal) 2px, transparent 2px);
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+  }
+
+  .tab.is-active .tab__progress {
+    animation-name: tab-progress-clip;
+  }
+
+  .adv.is-stopped .tab.is-active .tab__progress {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes tab-progress-clip {
+  to { clip-path: inset(0); }
+}
