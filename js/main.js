@@ -13,8 +13,8 @@ const header = document.querySelector('#header');
 const hero = document.querySelector('.hero');
 
 function updateHeader() {
-  // На Home — после hero, на остальных — сразу после 8 px прокрутки
-  const limit = hero ? hero.offsetHeight - header.offsetHeight : 8;
+  const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
+  const limit = hero && !isDesktop ? hero.offsetHeight - header.offsetHeight : 8;
   header.classList.toggle('is-scrolled', window.scrollY > limit);
 }
 

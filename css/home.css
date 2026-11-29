@@ -20,6 +20,10 @@
   top: 300px;
   height: 610px;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+  mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .hero__photo {
@@ -241,7 +245,13 @@
   .hero {
     max-width: 1440px;
     margin-inline: auto;
-    height: 980px;
+    --hero-h: 980px;
+    --hero-h: clamp(720px, 100svh, 980px);
+    /* Hero чуть выше экрана: при скролле сначала открывается всё слово, потом About начинает наезжать.
+       --word-peek — сколько px слова видно на первом экране */
+    --word-peek: 220px;
+    --hero-full: calc(var(--hero-h) - var(--word-peek) + min(23.7vw, 341px) + var(--space-sm));
+    height: var(--hero-full);
   }
 
   .hero__stage {
@@ -250,7 +260,7 @@
     /* шире 1440 hero не растягивается */
     right: 0;
     width: 61.11%;
-    height: 884px;
+    height: calc(var(--hero-full) - 96px);
   }
 
   .hero__photo--blur {
@@ -268,14 +278,14 @@
   }
 
   .hero__band {
-    top: 660px;
+    top: calc(var(--hero-full) - 320px);
     height: 320px;
     border-radius: 0 0 40px 40px;
   }
 
   .hero__word {
     left: 2.8125cqw; /* 40.5 px при 1440 */
-    top: 637px;
+    top: calc(var(--hero-h) - var(--word-peek)); /* на первом экране низ слова за краем, кнопка свободна */
     transform: none;
   }
 
@@ -301,7 +311,7 @@
     display: block;
     position: absolute;
     z-index: var(--z-raised);
-    top: 481px;
+    top: min(481px, calc(var(--hero-h) - 420px));
     left: calc(1064px / 1440px * 100%);
     left: 73.89%;
     width: 248px;
@@ -343,6 +353,38 @@
     width: 6px;
     height: 6px;
   }
+}
+
+/* Невысокий экран (ноутбук): текст hero выше и плотнее, чтобы не наезжал на слово */
+@media screen and (min-width: 1200px) and (max-height: 900px) {
+  .hero__copy { gap: var(--space-md); padding-top: 120px; }
+}
+
+/* Совсем низкий экран (1280 × 720): слово ещё ниже, чтобы «k» не касалась кнопки */
+@media screen and (min-width: 1200px) and (max-height: 760px) {
+  .hero { --word-peek: 180px; }
+}
+
+/* Пауза: слово открыто целиком, и только потом About начинает на него наезжать */
+@media screen and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  main > .hero + section { margin-top: 20svh; }
+}
+
+.hero-ghost {
+  position: fixed;
+  z-index: var(--z-dropdown);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--color-line);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  visibility: hidden;
 }
 
 /* ---------- About editorial ---------- */

@@ -32,7 +32,8 @@
 
 .careers-hero__stage {
   position: relative;
-  height: 240px;
+  height: 320px;
+  margin-inline: calc(-1 * var(--gutter)); /* до краёв экрана, как hero на Home */
   overflow: hidden;
 }
 
@@ -40,6 +41,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  clip-path: inset(1px 0 1px 1px); /* край фото не просвечивает тонкой линией из-под градиента */
 }
 
 /* Растушёвка фото в фон слева и сверху */
@@ -48,12 +50,14 @@
   content: "";
   position: absolute;
   pointer-events: none;
+  z-index: var(--z-raised); /* градиенты поверх фото */
 }
 
 .careers-hero__stage::before {
-  inset: 0 auto 0 0;
-  width: 80px;
-  background-image: linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear));
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear) 80px),
+    linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 72px);
 }
 
 .careers-hero__stage::after {
@@ -415,7 +419,7 @@
 
 @media screen and (min-width: 768px) {
   .careers-hero__stage {
-    height: 360px;
+    height: 440px;
   }
 
   .numbers__grid {
@@ -492,15 +496,18 @@
   .careers-hero__stage {
     flex: 1 1 0;
     min-width: 0;
-    height: 440px;
+    height: 600px;
+    margin-left: 0;
   }
 
   .careers-hero__stage::before {
-    width: 200px;
+    background-image:
+      linear-gradient(to right, var(--color-canvas) 0%, var(--color-canvas-85) 8%, var(--color-canvas-clear) 220px),
+      linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 120px);
   }
 
   .careers-hero__stage::after {
-    height: 120px;
+    height: 180px;
   }
 
   .numbers {
@@ -698,3 +705,35 @@
     gap: var(--space-xl);
   }
 }
+
+/* Desktop: раскладка как у hero на Home — текст сверху, фото крупное, на 61% ширины и заходит под текст */
+@media screen and (min-width: 1200px) {
+  .careers-hero {
+    position: relative;
+  }
+
+  .careers-hero__main {
+    align-items: flex-start;
+    min-height: 576px;
+  }
+
+  .careers-hero__copy {
+    position: relative;
+    z-index: var(--z-dropdown);
+    gap: 28px;
+  }
+
+  .careers-hero__stage {
+    position: absolute;
+    top: 0;
+    right: max(0px, (100% - var(--container)) / 2);
+    width: min(61.11%, 880px);
+    height: 700px;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+    mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+

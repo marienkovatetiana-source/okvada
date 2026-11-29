@@ -46,12 +46,14 @@
   content: "";
   position: absolute;
   pointer-events: none;
+  z-index: var(--z-raised); /* градиенты поверх фото */
 }
 
 .about-hero__stage::before {
-  inset: 0 auto 0 0;
-  width: 80px;
-  background-image: linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear));
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear) 80px),
+    linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 72px);
 }
 
 .about-hero__stage::after {
@@ -312,7 +314,9 @@
   }
 
   .about-hero__stage::before {
-    width: 200px;
+    background-image:
+      linear-gradient(to right, var(--color-canvas) 0%, var(--color-canvas-85) 10%, var(--color-canvas-clear) 240px),
+      linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 96px);
   }
 
   .about-hero__stage::after {

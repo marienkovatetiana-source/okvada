@@ -1,6 +1,6 @@
 /* =========================================================
    404
-   Mobile: фото сверху, текст ниже. Desktop: текст | фото 560 × 560
+   Фото фоном. Mobile: текст, под ним status card. Desktop: текст | status card
    ========================================================= */
 
 .nf {
@@ -67,25 +67,35 @@
   transform: translateY(-50%);
 }
 
-/* ---------- Фото + Status card ---------- */
+/* ---------- Фото фоном + Status card ---------- */
 
-.nf__photo {
-  order: -1;
+.page-404 {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  height: 260px;
-  padding: 0 0 var(--space-md) var(--space-md);
-  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
-.nf__photo img {
+.nf__content,
+.nf__status {
+  z-index: var(--z-raised);
+}
+
+.nf__content {
+  position: relative;
+}
+
+.nf__photo {
+  display: flex;
+}
+
+main .nf__photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: none;
+  opacity: var(--photo-ghost-opacity);
+  pointer-events: none;
 }
 
 .nf__status {
@@ -122,7 +132,7 @@
   .nf { flex-direction: row; align-items: center; gap: var(--space-2xl); }
   .nf__content { flex: 1 1 0; }
   .nf__code { font-size: 120px; line-height: 0.9; letter-spacing: -0.03em; }
-  .nf__photo { order: 0; flex: 0 0 auto; width: 42%; height: auto; aspect-ratio: 1; padding: 0 0 var(--space-lg) var(--space-lg); border-radius: var(--radius-xl); }
+  .nf__photo { flex: 0 0 auto; width: 42%; justify-content: center; }
 }
 
 @media screen and (min-width: 1200px) {
@@ -152,12 +162,8 @@
   }
 
   .nf__photo {
-    order: 0;
     flex: 0 0 auto;
     width: min(560px, 47%);
-    height: auto;
-    aspect-ratio: 1;
-    padding: 0 0 var(--space-lg) var(--space-lg);
-    border-radius: var(--radius-xl);
+    justify-content: center;
   }
 }
