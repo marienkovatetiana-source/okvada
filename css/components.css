@@ -832,6 +832,12 @@ button.arrow-circle::after {
   margin-bottom: var(--space-lg);
 }
 
+/* Ссылка на главную: flex убирает зазор под картинкой, ширина — по логотипу */
+.footer__brand .logo {
+  display: flex;
+  width: fit-content;
+}
+
 .footer__brand .logo__img {
   height: 40px;
 }
