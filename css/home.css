@@ -1540,6 +1540,16 @@
   color: var(--color-on-navy-muted);
 }
 
+/* Строка маршрута всегда в одну линию, чтобы карточка не прыгала по высоте */
+.route-card__row p {
+  white-space: nowrap;
+}
+
+/* Свайп вкладок Why Okvada: вертикальная прокрутка остаётся за браузером */
+.adv__swipe {
+  touch-action: pan-y;
+}
+
 .route-card__manager {
   display: flex;
   align-items: center;
@@ -1789,4 +1799,11 @@
 
 @keyframes tab-progress-clip {
   to { clip-path: inset(0); }
+}
+
+/* Узкий телефон: меньше поля карточки маршрута, чтобы строка влезла */
+@media screen and (max-width: 359px) {
+  .route-card {
+    padding-inline: var(--space-md);
+  }
 }

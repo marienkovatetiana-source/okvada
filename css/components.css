@@ -373,7 +373,14 @@ button.arrow-circle::after {
   border-bottom: 1px solid var(--color-line);
   transition: background-color var(--duration) var(--ease),
     box-shadow var(--duration) var(--ease),
-    border-color var(--duration) var(--ease);
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+/* Спрятан, пока на экране первая секция (после прокрутки) */
+.header.is-away {
+  box-shadow: none;
+  transform: translateY(calc(-100% - env(safe-area-inset-top, 0px)));
 }
 
 /* Home: прозрачный над hero, после hero — surface + тень */
@@ -1835,5 +1842,58 @@ button.arrow-circle::after {
 @media screen and (min-width: 768px) {
   .footer__panel {
     visibility: visible;
+  }
+}
+
+/* ---------- Зоны нажатия на телефоне ---------- */
+
+/* Короткая крошка «Home»: зона 44 px и по ширине */
+.breadcrumbs__item a::after {
+  right: auto;
+  width: max(100%, var(--size-hit));
+}
+
+/* Переключатели и ссылка в окне cookie */
+.consent-row .checkbox,
+.sheet p a {
+  position: relative;
+}
+
+.consent-row .checkbox::after,
+.sheet p a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-hit);
+  transform: translateY(-50%);
+}
+
+@media screen and (max-width: 767px) {
+  /* Карточки с одной ссылкой нажимаются целиком */
+  .service-row,
+  .office,
+  .ty-card {
+    position: relative;
+  }
+
+  .service-row .link-arrow,
+  .office .link-arrow,
+  .ty-card .link-arrow {
+    position: static;
+  }
+
+  .service-row .link-arrow::after,
+  .office .link-arrow::after,
+  .ty-card .link-arrow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    transform: none;
   }
 }

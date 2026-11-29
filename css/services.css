@@ -837,3 +837,10 @@
   }
 }
 
+
+/* Телефон: между телефоном и почтой место под две зоны нажатия по 44 px */
+@media screen and (max-width: 767px) {
+  .sales-contact {
+    gap: var(--space-lg);
+  }
+}

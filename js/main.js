@@ -7,20 +7,25 @@
 // Флаг «пользователь отключил анимации в системе».
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Header: тень после прокрутки ---------- */
+/* ---------- Header: прячется на первой секции, появляется со второй ---------- */
 
 const header = document.querySelector('#header');
-const hero = document.querySelector('.hero');
+const secondSection = document.querySelectorAll('main > section')[1];
 
 function updateHeader() {
-  const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
-  const limit = hero && !isDesktop ? hero.offsetHeight - header.offsetHeight : 8;
-  header.classList.toggle('is-scrolled', window.scrollY > limit);
+  const atTop = window.scrollY <= 8;
+  // Страницы из одной секции (Legal, 404 и т. п.) — header виден всегда.
+  const pastFirst = !secondSection
+    || secondSection.getBoundingClientRect().top <= header.offsetHeight;
+  const isShown = atTop || pastFirst;
+  header.classList.toggle('is-away', !isShown && !header.contains(document.activeElement));
+  header.classList.toggle('is-scrolled', !atTop && isShown);
 }
 
 if (header) {
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
+  header.addEventListener('focusin', updateHeader);
 }
 
 /* ---------- Блокировка прокрутки + оверлей ---------- */

@@ -167,3 +167,10 @@ main .nf__photo img {
     justify-content: center;
   }
 }
+
+/* Телефон: между строками ссылок место под зоны нажатия */
+@media screen and (max-width: 767px) {
+  .nf__links {
+    row-gap: var(--space-lg);
+  }
+}

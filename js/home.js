@@ -66,7 +66,8 @@ function updateRouteCard(state) {
   routeHandle.style.left = `calc(5px + ${percent})`;
 
   const passed = CITIES[state.t >= 1 ? state.segment + 1 : state.segment];
-  routeDone.textContent = `${passed} · ${Math.round(km)} KM DONE`;
+  // Без «DONE»: так строка вместе с ETA влезает в одну линию на телефоне
+  routeDone.textContent = `${passed} · ${Math.round(km)} KM`;
   routeEta.textContent = share >= 0.999 ? 'ARRIVED THU 14:30' : 'ETA THU 14:30';
 }
 
@@ -110,14 +111,23 @@ const STATUSES = [
   'Truck 08 · Paris → Köln · on time',
   'Truck 17 · Rhauderfehn · service check',
 ];
+// Телефон: короче, чтобы каждый статус влезал в одну строку
+const STATUSES_SHORT = [
+  'Truck 23 · Hamburg → Lyon',
+  'Truck 41 · Kaunas → Köln',
+  'Truck 08 · Paris → Köln',
+  'Truck 17 · service check',
+];
+const statusList = window.matchMedia('(max-width: 767px)').matches ? STATUSES_SHORT : STATUSES;
+if (liveStatus) liveStatus.textContent = statusList[0];
 let statusIndex = 0;
 
 if (liveStatus && !reduceMotion) {
   setInterval(() => {
     liveStatus.classList.add('is-fading');
     setTimeout(() => {
-      statusIndex = (statusIndex + 1) % STATUSES.length;
-      liveStatus.textContent = STATUSES[statusIndex];
+      statusIndex = (statusIndex + 1) % statusList.length;
+      liveStatus.textContent = statusList[statusIndex];
       liveStatus.classList.remove('is-fading');
     }, 400);
   }, 4000);
@@ -278,6 +288,23 @@ if (adv) {
       select(next, true);
       tabs[current].focus();
     });
+  });
+
+  const SWIPE_MIN = 40;
+  [photoStage, panel].forEach((area) => {
+    let startX = 0;
+    let startY = 0;
+    area.classList.add('adv__swipe');
+    area.addEventListener('touchstart', (event) => {
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    area.addEventListener('touchend', (event) => {
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy)) return;
+      select(current + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
   });
 
   adv.querySelector('[data-adv-prev]').addEventListener('click', () => select(current - 1, true));
