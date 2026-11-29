@@ -98,7 +98,15 @@ if (lang) {
     langBtn.setAttribute('aria-expanded', String(isOpen));
   };
 
-  // Прототип: меняем только подпись. DE-версию подключим позже.
+  // Переход на ту же страницу другого языка: корень — EN, папка de/ — DE
+  const pageLang = document.documentElement.lang.toUpperCase();
+  const goToLang = (code) => {
+    if (code === pageLang) return;
+    const file = window.location.pathname.split('/').pop();
+    const path = code === 'DE' ? `de/${file}` : `../${file}`;
+    window.location.href = path + window.location.hash;
+  };
+
   const setLang = (code) => {
     langCurrent.textContent = code;
     options.forEach((item) => {
@@ -118,6 +126,7 @@ if (lang) {
       setLang(item.dataset.langOption);
       toggleLang(false);
       langBtn.focus();
+      goToLang(item.dataset.langOption);
     });
   });
 
@@ -133,7 +142,8 @@ if (lang) {
   });
 
   if (langSelect) {
-    langSelect.addEventListener('change', () => setLang(langSelect.value));
+    langSelect.addEventListener('change', () => goToLang(langSelect.value));
+    window.addEventListener('pageshow', () => setLang(pageLang));
   }
 }
 

@@ -3,6 +3,9 @@
    карточка маршрута, live-статусы, автотабы Why Okvada
    ========================================================= */
 
+// Один скрипт на оба языка: de/*.html помечены lang="de"
+const isDe = document.documentElement.lang === 'de';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Движение точки по ломаной ----------
@@ -49,7 +52,7 @@ const trucks = [...document.querySelectorAll('[data-truck]')].map((el) => {
 /* ---------- Карточка маршрута: синхронно с грузовиком ---------- */
 
 // Города коридора и километры от Гамбурга (пример)
-const CITIES = ['HAMBURG', 'KÖLN', 'ANTWERPEN', 'BRUXELLES', 'PARIS', 'LYON'];
+const CITIES = ['HAMBURG', 'KÖLN', 'ANTWERPEN', isDe ? 'BRÜSSEL' : 'BRUXELLES', 'PARIS', 'LYON'];
 const KM = [0, 412, 638, 684, 989, 1454];
 
 const routeFill = document.querySelector('[data-route-fill]');
@@ -68,7 +71,9 @@ function updateRouteCard(state) {
   const passed = CITIES[state.t >= 1 ? state.segment + 1 : state.segment];
   // Без «DONE»: так строка вместе с ETA влезает в одну линию на телефоне
   routeDone.textContent = `${passed} · ${Math.round(km)} KM`;
-  routeEta.textContent = share >= 0.999 ? 'ARRIVED THU 14:30' : 'ETA THU 14:30';
+  const eta = isDe ? 'ETA DO 14:30' : 'ETA THU 14:30';
+  const arrived = isDe ? 'DA · DO 14:30' : 'ARRIVED THU 14:30';
+  routeEta.textContent = share >= 0.999 ? arrived : eta;
 }
 
 /* ---------- Цикл анимации ---------- */
@@ -105,14 +110,24 @@ if (trucks.length) {
 /* ---------- Live strip: статусы сменяются каждые 4 с ---------- */
 
 const liveStatus = document.querySelector('[data-live-status]');
-const STATUSES = [
+const STATUSES = isDe ? [
+  'Lkw 23 · Hamburg → Lyon · pünktlich',
+  'Lkw 41 · Kaunas → Antwerpen · Beladung',
+  'Lkw 08 · Paris → Köln · pünktlich',
+  'Lkw 17 · Rhauderfehn · Wartung',
+] : [
   'Truck 23 · Hamburg → Lyon · on time',
   'Truck 41 · Kaunas → Antwerpen · loading',
   'Truck 08 · Paris → Köln · on time',
   'Truck 17 · Rhauderfehn · service check',
 ];
 // Телефон: короче, чтобы каждый статус влезал в одну строку
-const STATUSES_SHORT = [
+const STATUSES_SHORT = isDe ? [
+  'Lkw 23 · Hamburg → Lyon',
+  'Lkw 41 · Kaunas → Köln',
+  'Lkw 08 · Paris → Köln',
+  'Lkw 17 · Wartung',
+] : [
   'Truck 23 · Hamburg → Lyon',
   'Truck 41 · Kaunas → Köln',
   'Truck 08 · Paris → Köln',
@@ -139,7 +154,7 @@ if (liveStatus && !reduceMotion) {
    на паузе виден Play. Клик по табу или стрелке останавливает автолистание.
    Автолистание останавливается после одного полного круга. */
 
-const ADVANTAGES = [
+const ADVANTAGES_EN = [
   {
     title: ['60+ trucks.', 'All of them ours.'],
     bullets: [
@@ -177,6 +192,47 @@ const ADVANTAGES = [
     tile: ['PER LOAD', '1', 'manager who follows your cargo from booking to signed CMR.', 'manager per load'],
   },
 ];
+
+const ADVANTAGES_DE = [
+  {
+    title: ['Über 60 Lkw.', 'Alle gehören uns.'],
+    bullets: [
+      'Mercedes-Benz EURO 6 Planensattel, 13,6 m',
+      'GPS in jedem Lkw — Tracking-Link zum Auftrag',
+      'Wartung an eigenem Standort in Rhauderfehn',
+    ],
+    tile: ['EIGENE FLOTTE · 2026', '60+', 'eigene Mercedes-Benz Lkw mit GPS, gewartet an unserem Servicestandort.', 'eigene Lkw mit GPS'],
+  },
+  {
+    title: ['300.000 € Schutz.', 'Für jede Ladung.'],
+    bullets: [
+      'CMR-Versicherung bis 300.000 € je Ladung',
+      'Schäden regelt unser Team, nicht Sie',
+      'Policenkopie für Lieferantenprüfung auf Anfrage',
+    ],
+    tile: ['CMR-SCHUTZ · 2026', '300k€', 'Deckung je Ladung, in jedem Preis enthalten.', 'Deckung je Ladung'],
+  },
+  {
+    title: ['Jährlich geprüft.', 'Bereit zur Vergabe.'],
+    bullets: [
+      'Qualität nach ISO 9001, Umwelt nach ISO 14001',
+      'TAPA-TSR-Sicherheitsstandard für wertvolle Fracht',
+      'Zertifikatsstatus und Auditdaten auf Anfrage',
+    ],
+    tile: ['ZERTIFIKATE · 2026', '3', 'aktive Zertifikate, gültig bis 2027.', 'aktive Zertifikate'],
+  },
+  {
+    title: ['Ein Kontakt.', 'Von Buchung bis CMR.'],
+    bullets: [
+      'Eine Person für Angebot, Verladung und Lieferung',
+      'Status per E-Mail oder Messenger bei jedem Stopp',
+      'Quittierter CMR und Rechnung nach Lieferung',
+    ],
+    tile: ['PRO LADUNG', '1', 'Ansprechperson begleitet Ihre Fracht von der Buchung bis zum CMR.', 'Kontakt je Ladung'],
+  },
+];
+
+const ADVANTAGES = isDe ? ADVANTAGES_DE : ADVANTAGES_EN;
 
 const adv = document.querySelector('[data-adv]');
 
@@ -229,13 +285,13 @@ if (adv) {
   function stopAutoplay() {
     adv.classList.remove('is-paused');
     adv.classList.add('is-stopped');
-    toggle.setAttribute('aria-label', 'Play');
+    toggle.setAttribute('aria-label', isDe ? 'Abspielen' : 'Play');
   }
 
   // Пауза пользователем: линия замирает, Play виден постоянно
   function pauseAutoplay() {
     adv.classList.add('is-paused');
-    toggle.setAttribute('aria-label', 'Play');
+    toggle.setAttribute('aria-label', isDe ? 'Abspielen' : 'Play');
   }
 
   function playAutoplay() {

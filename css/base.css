@@ -370,3 +370,7 @@ main .contact-hero__stage img {
     box-shadow: var(--shadow-up);
   }
 }
+
+/* Немецкий: длинные составные слова переносятся, а не распирают блоки */
+:lang(de) body { hyphens: auto; }
+:lang(de) .footer__col-title { hyphens: manual; white-space: nowrap; }

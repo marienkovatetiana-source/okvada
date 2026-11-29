@@ -63,7 +63,7 @@ if (leadForm) {
 
   function showFailed() {
     alertBox.hidden = false;
-    submitLabel.textContent = 'Try again';
+    submitLabel.textContent = document.documentElement.lang === 'de' ? 'Erneut senden' : 'Try again';
   }
 
   leadForm.addEventListener('submit', (event) => {
