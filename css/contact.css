@@ -485,6 +485,9 @@
   .manager { order: 0; flex-shrink: 0; width: 300px; padding: var(--space-lg); border-radius: var(--radius-2xl); }
   .manager__photo { border-radius: var(--radius-xl); }
   .lead-form { border-radius: var(--radius-xl); }
+  /* Узкая колонка формы: поля встают друг под друга, когда вдвоём не помещаются */
+  .lead-form__row { flex-wrap: wrap; }
+  .lead-form__row .field { flex-basis: 200px; }
 }
 
 @media screen and (min-width: 1200px) {

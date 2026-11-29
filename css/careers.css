@@ -445,6 +445,9 @@
 
 /* Tablet: карточки сеткой 3 × 2 вместо ленты, Apply — текст | чат */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
+  /* 4 колонки узки для крупных цифр («2.5 yrs» переносилось) */
+  .numbers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .benefits {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

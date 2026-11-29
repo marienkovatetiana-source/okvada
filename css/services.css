@@ -319,6 +319,11 @@
   }
 }
 
+/* Tablet: цифры флота 2×2 — в 4 колонки «EURO 6» и «2.5 yrs» слипались */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .svc-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media screen and (min-width: 1200px) {
   .svc-fleet {
     padding-top: var(--section-desktop);
