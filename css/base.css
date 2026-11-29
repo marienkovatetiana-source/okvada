@@ -151,10 +151,10 @@ button {
 /* ---------- Text styles ----------
    Mobile-first: мобильный размер, desktop — в media */
 
-.t-display {          /* Display/Hero 44 → 72 */
+.t-display {          /* Display/Hero 40 → 72 */
   font-family: var(--font-heading);
   font-weight: var(--weight-bold);
-  font-size: var(--text-h2);
+  font-size: var(--text-display-mobile);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
 }

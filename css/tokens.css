@@ -50,6 +50,7 @@
   --text-body: 16px;
   --text-lead: 20px;
   --text-h3: 24px;
+  --text-display-mobile: 40px;      /* Display/Hero 40: hero Home на телефоне */
   --text-h2: 44px;
   --text-h1: 56px;
   --text-display: 72px;
