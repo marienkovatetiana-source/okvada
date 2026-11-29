@@ -1897,3 +1897,31 @@ button.arrow-circle::after {
     transform: none;
   }
 }
+
+/* Подсказка горизонтальной прокрутки: линия прогресса, только телефон
+   (Careers «What you get», Home «Client stories») */
+.scroll-hint {
+  position: relative;
+  height: 2px;
+  margin-top: var(--space-md);
+  background-color: var(--color-line);
+}
+
+.scroll-hint[hidden] {
+  display: none;
+}
+
+.scroll-hint__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--color-navy);
+}
+
+@media screen and (min-width: 768px) {
+  .scroll-hint {
+    display: none;
+  }
+}

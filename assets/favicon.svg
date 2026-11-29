@@ -24,7 +24,6 @@
 <path id="Vector_20" fill-rule="evenodd" clip-rule="evenodd" d="M79.8 0.798004C58.8477 0.799062 38.754 9.12321 23.939 23.9393C9.12409 38.7553 0.801473 58.8497 0.802002 79.802C0.802531 100.754 9.12617 120.848 23.9419 135.664C38.7576 150.479 58.8517 158.802 79.804 158.802C100.756 158.802 120.85 150.479 135.666 135.664C150.482 120.848 158.805 100.754 158.806 79.802C158.807 58.8497 150.484 38.7553 135.669 23.9393C120.854 9.12321 100.76 0.799062 79.808 0.798004H79.8ZM79.8 7.182C99.0592 7.18306 117.529 14.8346 131.147 28.4534C144.765 42.0723 152.415 60.5429 152.414 79.802C152.413 99.0611 144.762 117.531 131.144 131.149C117.526 144.767 99.0552 152.418 79.796 152.418C60.5369 152.418 42.0665 144.767 28.448 131.149C14.8296 117.531 7.17855 99.0611 7.17802 79.802C7.17749 60.5429 14.8275 42.0723 28.4452 28.4534C42.0629 14.8346 60.5329 7.18306 79.792 7.182H79.8Z" fill="#0D2B4E"/>
 <path id="Vector_21" fill-rule="evenodd" clip-rule="evenodd" d="M79.8 46.683C71.0172 46.6841 62.5945 50.1739 56.3846 56.3849C50.1748 62.5958 46.6865 71.0192 46.687 79.802C46.6875 88.5848 50.1769 97.0078 56.3875 103.218C62.598 109.428 71.0212 112.917 79.804 112.917C88.5868 112.917 97.01 109.428 103.221 103.218C109.431 97.0078 112.92 88.5848 112.921 79.802C112.922 71.0192 109.433 62.5958 103.223 56.3849C97.0136 50.1739 88.5908 46.6841 79.808 46.683H79.8ZM79.8 52.269C87.1014 52.2701 94.1033 55.1714 99.2655 60.3348C104.428 65.4982 107.328 72.5007 107.327 79.802C107.327 87.1033 104.426 94.1054 99.2627 99.2681C94.0997 104.431 87.0974 107.331 79.796 107.331C72.4947 107.331 65.4924 104.431 60.3294 99.2681C55.1664 94.1054 52.2656 87.1033 52.265 79.802C52.2645 72.5007 55.1643 65.4982 60.3266 60.3348C65.4888 55.1714 72.4907 52.2701 79.792 52.269H79.8Z" fill="#0D2B4E"/>
 </g>
-
 </g>
 </g>
 <defs>
@@ -55,24 +54,24 @@
 <stop offset="1" stop-color="#1558A8"/>
 </linearGradient>
 <linearGradient id="paint6_linear_330_2" x1="17.6597" y1="94.1879" x2="54.085" y2="168.146" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="0.5" stop-color="white" stop-opacity="0.7"/>
-<stop offset="1" stop-color="white" stop-opacity="0"/>
+<stop stop-color="#9AD9FA"/>
+<stop offset="0.5" stop-color="#9AD9FA" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#9AD9FA" stop-opacity="0"/>
 </linearGradient>
 <linearGradient id="paint7_linear_330_2" x1="30.4597" y1="7.98001" x2="106.849" y2="49.0228" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="0.5" stop-color="white" stop-opacity="0.7"/>
-<stop offset="1" stop-color="white" stop-opacity="0"/>
+<stop stop-color="#9AD9FA"/>
+<stop offset="0.5" stop-color="#9AD9FA" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#9AD9FA" stop-opacity="0"/>
 </linearGradient>
 <linearGradient id="paint8_linear_330_2" x1="48.646" y1="19.4632" x2="85.0713" y2="93.4209" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="0.5" stop-color="white" stop-opacity="0.7"/>
-<stop offset="1" stop-color="white" stop-opacity="0"/>
+<stop stop-color="#9AD9FA"/>
+<stop offset="0.5" stop-color="#9AD9FA" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#9AD9FA" stop-opacity="0"/>
 </linearGradient>
 <linearGradient id="paint9_linear_330_2" x1="79.9197" y1="60.0096" x2="156.309" y2="101.052" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="0.5" stop-color="white" stop-opacity="0.7"/>
-<stop offset="1" stop-color="white" stop-opacity="0"/>
+<stop stop-color="#9AD9FA"/>
+<stop offset="0.5" stop-color="#9AD9FA" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#9AD9FA" stop-opacity="0"/>
 </linearGradient>
 <clipPath id="clip0_330_2">
 <rect width="667.65" height="159.6" fill="white"/>
