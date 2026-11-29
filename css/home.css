@@ -1807,3 +1807,29 @@
     padding-inline: var(--space-md);
   }
 }
+
+@media screen and (max-width: 767px) {
+  .hero {
+    height: 910px;
+    height: clamp(660px, 100svh, 910px);
+  }
+
+  .hero__stage {
+    top: 290px;
+    bottom: 0;
+    height: auto;
+  }
+
+  .hero__band {
+    top: auto;
+    bottom: 0;
+  }
+
+  .hero__word {
+    top: calc(100% - 30px - 19.84cqw);
+  }
+
+  @supports not (width: 1cqw) {
+    .hero__word { top: calc(100% - 30px - min(19.84vw, 285.7px)); }
+  }
+}
