@@ -355,9 +355,9 @@
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .svc-hero__inner { padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
   .svc-fleet { padding-top: var(--section-top); }
-  .svc-fleet__head { flex-direction: row; align-items: flex-end; gap: var(--space-2xl); }
-  .svc-fleet__head .section-title { flex: 1 1 0; min-width: 0; }
-  .svc-fleet__lead { flex-shrink: 0; width: 320px; }
+  /* Заголовок над лидом: в колонке 320 px строка «Mercedes-Benz trucks.» переносилась */
+  .svc-fleet__head { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
+  .svc-fleet__lead { width: auto; }
   .svc-fleet__photo { height: 440px; border-radius: var(--radius-xl); }
 }
 
