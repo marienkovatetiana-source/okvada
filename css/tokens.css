@@ -32,11 +32,9 @@
   --color-deep-55: rgba(6, 26, 48, 0.55);
   --color-deep-97: rgba(6, 26, 48, 0.97);
 
-  /* ---------- Фото: единая обработка ---------- */
-  --photo-filter: saturate(0.85) brightness(0.9);   /* фото в секциях и карточках: чуть спокойнее и темнее */
-  --photo-filter-dim: saturate(0.8) brightness(0.7); /* Services: FTL и Groupage */
+  /* ---------- Фото ---------- */
+  --photo-veil: rgba(245, 247, 250, 0.4);           /* hero Careers / About / Contact: светлая вуаль только к краям фото (canvas 40 %), центр без вуали */
   --photo-ghost-opacity: 0.12;                      /* 404: фото еле заметным фоном */
-  --photo-filter-hero: none;                        /* hero: фото без фильтра, только светлая растушёвка (с фильтром по краю видна тонкая линия) */
 
   /* ---------- Type ---------- */
   --font-heading: "Barlow", "Arial Narrow", Arial, sans-serif;

@@ -204,16 +204,16 @@ const ADVANTAGES_DE = [
     tile: ['EIGENE FLOTTE · 2026', '60+', 'eigene Mercedes-Benz Lkw mit GPS, gewartet an unserem Servicestandort.', 'eigene Lkw mit GPS'],
   },
   {
-    title: ['300.000 € Schutz.', 'Für jede Ladung.'],
+    title: ['300.000 € Deckung.', 'Bei jeder Ladung.'],
     bullets: [
       'CMR-Versicherung bis 300.000 € je Ladung',
       'Schäden regelt unser Team, nicht Sie',
-      'Policenkopie für Lieferantenprüfung auf Anfrage',
+      'Kopie der Police für Ihre Lieferantenprüfung auf Anfrage',
     ],
-    tile: ['CMR-SCHUTZ · 2026', '300k€', 'Deckung je Ladung, in jedem Preis enthalten.', 'Deckung je Ladung'],
+    tile: ['CMR-VERSICHERUNG · 2026', '300k€', 'Deckung je Ladung, in jedem Preis enthalten.', 'Deckung je Ladung'],
   },
   {
-    title: ['Jährlich geprüft.', 'Bereit zur Vergabe.'],
+    title: ['Jährlich geprüft.', 'Bereit für Ausschreibungen.'],
     bullets: [
       'Qualität nach ISO 9001, Umwelt nach ISO 14001',
       'TAPA-TSR-Sicherheitsstandard für wertvolle Fracht',
@@ -222,13 +222,13 @@ const ADVANTAGES_DE = [
     tile: ['ZERTIFIKATE · 2026', '3', 'aktive Zertifikate, gültig bis 2027.', 'aktive Zertifikate'],
   },
   {
-    title: ['Ein Kontakt.', 'Von Buchung bis CMR.'],
+    title: ['Ein Ansprechpartner,', 'von Buchung bis CMR.'],
     bullets: [
-      'Eine Person für Angebot, Verladung und Lieferung',
+      'Ein Ansprechpartner für Angebot, Verladung und Lieferung',
       'Status per E-Mail oder Messenger bei jedem Stopp',
       'Quittierter CMR und Rechnung nach Lieferung',
     ],
-    tile: ['PRO LADUNG', '1', 'Ansprechperson begleitet Ihre Fracht von der Buchung bis zum CMR.', 'Kontakt je Ladung'],
+    tile: ['PRO LADUNG', '1', 'Ansprechpartner begleitet Ihre Fracht von der Buchung bis zum CMR.', 'Ansprechpartner je Ladung'],
   },
 ];
 

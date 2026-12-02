@@ -8,6 +8,15 @@ This is a real project for a real client. The repository keeps the original vers
 
 **Live demo:** https://marienkovatetiana-source.github.io/okvada/
 
+## Screenshots
+
+Full-page captures of the five main pages (desktop 1440 and mobile 375) are in [`docs/screenshots/`](docs/screenshots/).
+
+| Home | Services | About | Careers | Contact |
+|---|---|---|---|---|
+| ![Home 1440](docs/screenshots/index-1440.webp) | ![Services 1440](docs/screenshots/services-1440.webp) | ![About 1440](docs/screenshots/about-1440.webp) | ![Careers 1440](docs/screenshots/careers-1440.webp) | ![Contact 1440](docs/screenshots/contact-1440.webp) |
+| ![Home 375](docs/screenshots/index-375.webp) | ![Services 375](docs/screenshots/services-375.webp) | ![About 375](docs/screenshots/about-375.webp) | ![Careers 375](docs/screenshots/careers-375.webp) | ![Contact 375](docs/screenshots/contact-375.webp) |
+
 ## Pages
 
 Home, Services, About, Careers, Contact, Thank you, Legal notice, Terms of carriage, Privacy policy, 404.
@@ -31,10 +40,21 @@ Home, Services, About, Careers, Contact, Thank you, Legal notice, Terms of carri
 
 ## Result
 
-- 10 pages, about 7,200 lines of CSS and 800 lines of JS, no runtime dependencies.
+- 10 pages, about 7,200 lines of CSS and 800 lines of JS, no runtime dependencies (Lighthouse and puppeteer-core are dev-only tools).
 - Home loads about 11 kB of gzipped CSS and 5 kB of gzipped JS, before images and fonts.
 - Fonts are self-hosted (five woff2 files, about 117 kB) and photos are WebP with two sizes each.
 - Page heights were compared at 375 and 1440 after each change, so edits do not shift the layout.
+- **Lighthouse** (2 Dec 2026, production build served with `npm run preview`, headless Chrome):
+
+| Page | Mobile performance | Desktop performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|---|
+| Home | 90 | 100 | 100 (97 desktop*) | 100 | 100 |
+| Services | 95 | 100 | 100 | 100 | 100 |
+| About | 97 | 100 | 100 | 100 | 100 |
+| Careers | 95 | 100 | 100 | 100 | 100 |
+| Contact | 92 | 100 | 100 | 100 | 100 |
+
+  Layout shift is 0 and blocking time is 0–10 ms on every page. Mobile LCP is 2.6–3.6 s on Lighthouse's simulated slow 4G. \* On desktop Home the audit caught the "What we carry" card stack in the middle of its dimming effect, where inactive rows are intentionally faded.
 
 ## Stack
 
@@ -48,6 +68,16 @@ npm run dev      # development server
 npm run de       # rebuild the German pages in de/
 npm run build    # production build into dist/
 npm run preview  # serve dist/ locally
+npm run check    # automatic test of all pages (EN and DE) at 320–1440 px, see below
+```
+
+`npm run check` rebuilds the site and opens every page in headless Chrome at 320, 375, 768, 1024 and 1440 px, in English and German, in these states: first visit with the cookie banner, cookie settings, mobile menu, and the Contact form with errors. It reports anything sticking out of the screen, horizontal scroll, console and network errors, broken images and links, duplicate ids, buttons without a name, missing `alt`, and headings that leave a single word on the last line. Errors fail the run; widow words are warnings.
+
+Checks (Chrome is used from `CHROME_PATH`, default is the macOS install):
+
+```bash
+npx lighthouse http://localhost:4173/index.html --preset=desktop   # run npm run build and npm run preview first
+node tools/screenshots.mjs                                         # refresh docs/screenshots/
 ```
 
 ## Structure
@@ -63,5 +93,5 @@ docs/       design decisions, token notes, component states (in Russian)
 ## Notes
 
 - This is a design and front-end showcase. The contact form validates and shows its states (sending, error, failed, success) but does not send anything.
-- The German version (`de/`) is generated from the English pages with `npm run de` and is still awaiting a native speaker's review (hidden from search engines until then).
+- The German version (`de/`) is generated from the English pages with `npm run de`. The Careers page was reviewed by a native speaker and the rest of the texts were rewritten to the same style; the other pages still await a native review (hidden from search engines until then).
 - Cookie and analytics settings are interface only; no analytics are loaded.

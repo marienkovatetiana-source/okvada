@@ -224,12 +224,12 @@
 
   .svc-chapter__title {
     flex-shrink: 0;
-    width: 272px;
+    width: 312px; /* строки заголовков («One trailer type,», «from 1 pallet.») не переносятся */
   }
 
   .svc-chapter__photo {
     flex-shrink: 0;
-    width: var(--measure-lg);
+    width: calc(var(--measure-lg) - 40px);
     border-radius: var(--radius-xl);
   }
 
@@ -803,12 +803,6 @@
     flex: 1 1 0;
     min-width: 0;
   }
-}
-
-/* FTL и Groupage: фото приглушены сильнее остальных (пара, одинаково) */
-#ftl .svc-chapter__photo,
-#ltl .svc-chapter__photo {
-  filter: var(--photo-filter-dim);
 }
 
 /* Desktop: раскладка как у hero на Home — текст сверху, фото крупное, на 61% ширины и заходит под текст */

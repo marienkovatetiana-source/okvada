@@ -7,9 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "de": "node tools/build-de.mjs"
+    "de": "node tools/build-de.mjs",
+    "check": "node tools/build-de.mjs && vite build && node tools/check.mjs"
   },
   "devDependencies": {
+    "lighthouse": "^13.6.0",
+    "puppeteer-core": "^26.0.0",
     "vite": "^7.0.0"
   }
 }

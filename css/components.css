@@ -1103,12 +1103,15 @@ button.arrow-circle::after {
 
 .cookie-banner__actions {
   display: flex;
+  flex-wrap: wrap; /* на узком экране (320–389, особенно немецкий текст) вторая кнопка переходит на новую строку, а не выходит за край */
   gap: var(--space-xs);
 }
 
 .cookie-banner__actions .pill {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   justify-content: space-between;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
 }
 
 .text-btn {
@@ -1134,6 +1137,7 @@ button.arrow-circle::after {
   }
 
   .cookie-banner__actions {
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
   }
@@ -1141,6 +1145,8 @@ button.arrow-circle::after {
   .cookie-banner__actions .pill {
     flex: 0 0 auto;
     justify-content: center;
+    gap: var(--space-md);
+    padding-left: var(--space-lg);
   }
 
   /* Ссылка «Settings» стоит по центру ряда кнопок, а не у верхнего края (перебиваем align-self у .text-btn) */

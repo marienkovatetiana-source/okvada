@@ -56,6 +56,7 @@
 .careers-hero__stage::before {
   inset: 0;
   background-image:
+    radial-gradient(ellipse closest-side at 50% 50%, var(--color-canvas-clear) 50%, var(--photo-veil) 100%),
     linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear) 80px),
     linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 72px);
 }
@@ -505,6 +506,7 @@
 
   .careers-hero__stage::before {
     background-image:
+      radial-gradient(ellipse closest-side at 50% 50%, var(--color-canvas-clear) 50%, var(--photo-veil) 100%),
       linear-gradient(to right, var(--color-canvas) 0%, var(--color-canvas-85) 8%, var(--color-canvas-clear) 220px),
       linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 120px);
   }

@@ -126,6 +126,7 @@
   height: 200px;
   border-radius: var(--radius-lg);
   object-fit: cover;
+  object-position: center top;
 }
 
 .ty-manager__muted {

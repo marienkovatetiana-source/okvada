@@ -30,7 +30,8 @@
 
 .about-hero__stage {
   position: relative;
-  height: 240px;
+  height: 320px;
+  margin-inline: calc(-1 * var(--gutter)); /* до краёв экрана, как hero на Home */
   overflow: hidden;
 }
 
@@ -38,6 +39,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  clip-path: inset(1px 0 1px 1px); /* край фото не просвечивает тонкой линией из-под градиента */
 }
 
 /* Растушёвка фото в фон слева и сверху */
@@ -52,6 +54,7 @@
 .about-hero__stage::before {
   inset: 0;
   background-image:
+    radial-gradient(ellipse closest-side at 50% 50%, var(--color-canvas-clear) 50%, var(--photo-veil) 100%),
     linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear) 80px),
     linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 72px);
 }
@@ -191,11 +194,6 @@
   border-radius: var(--radius-lg);
 }
 
-/* Tablet: в узкой колонке кадр Laura обрезался — сдвигаем вправо, к лицу */
-@media screen and (min-width: 768px) and (max-width: 1199px) {
-  .person:nth-child(3) .person__photo { object-position: 80% center; }
-}
-
 .person__text {
   display: flex;
   flex-direction: column;
@@ -273,7 +271,7 @@
 
 @media screen and (min-width: 768px) {
   .about-hero__stage {
-    height: 360px;
+    height: 440px;
   }
 
   .about-hero__stats,
@@ -320,6 +318,7 @@
 
   .about-hero__stage::before {
     background-image:
+      radial-gradient(ellipse closest-side at 50% 50%, var(--color-canvas-clear) 50%, var(--photo-veil) 100%),
       linear-gradient(to right, var(--color-canvas) 0%, var(--color-canvas-85) 10%, var(--color-canvas-clear) 240px),
       linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 96px);
   }
@@ -394,5 +393,36 @@
   .data-card {
     padding: 28px;
     border-radius: var(--radius-xl);
+  }
+}
+
+/* Desktop: раскладка как у hero Careers и Services — текст сверху, фото крупное, на 61% ширины и заходит под текст */
+@media screen and (min-width: 1200px) {
+  .about-hero {
+    position: relative;
+  }
+
+  .about-hero__main {
+    align-items: flex-start;
+    min-height: 576px;
+  }
+
+  .about-hero__copy {
+    position: relative;
+    z-index: var(--z-dropdown);
+    gap: 28px;
+  }
+
+  .about-hero__stage {
+    position: absolute;
+    top: 0;
+    right: max(0px, (100% - var(--container)) / 2);
+    width: min(61.11%, 880px);
+    height: 700px;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+    mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 }

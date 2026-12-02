@@ -32,7 +32,8 @@
 
 .contact-hero__stage {
   position: relative;
-  height: 240px;
+  height: 320px;
+  margin-inline: calc(-1 * var(--gutter)); /* до краёв экрана, как hero на Home */
   overflow: hidden;
 }
 
@@ -40,6 +41,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  clip-path: inset(1px 0 1px 1px); /* край фото не просвечивает тонкой линией из-под градиента */
 }
 
 /* Растушёвка фото в фон слева и сверху */
@@ -54,6 +56,7 @@
 .contact-hero__stage::before {
   inset: 0;
   background-image:
+    radial-gradient(ellipse closest-side at 50% 50%, var(--color-canvas-clear) 50%, var(--photo-veil) 100%),
     linear-gradient(to right, var(--color-canvas), var(--color-canvas-clear) 80px),
     linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 72px);
 }
@@ -286,8 +289,11 @@
 
 .manager__photo {
   position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
   height: 200px;
-  padding: var(--space-sm) 0 0 var(--space-sm);
+  padding: 0 0 var(--space-sm) var(--space-sm);
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
@@ -298,6 +304,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .manager__badge {
@@ -430,7 +437,7 @@
 
 @media screen and (min-width: 768px) {
   .contact-hero__stage {
-    height: 360px;
+    height: 440px;
   }
 
   .lead-form {
@@ -514,6 +521,7 @@
 
   .contact-hero__stage::before {
     background-image:
+      radial-gradient(ellipse closest-side at 50% 50%, var(--color-canvas-clear) 50%, var(--photo-veil) 100%),
       linear-gradient(to right, var(--color-canvas) 0%, var(--color-canvas-85) 10%, var(--color-canvas-clear) 240px),
       linear-gradient(to top, var(--color-canvas) 2px, var(--color-canvas-clear) 96px);
   }
@@ -584,5 +592,36 @@
 
   .trust__link {
     margin-left: auto;
+  }
+}
+
+/* Desktop: раскладка как у hero Careers и Services — текст сверху, фото крупное, на 61% ширины и заходит под текст */
+@media screen and (min-width: 1200px) {
+  .contact-hero {
+    position: relative;
+  }
+
+  .contact-hero__main {
+    align-items: flex-start;
+    min-height: 576px;
+  }
+
+  .contact-hero__copy {
+    position: relative;
+    z-index: var(--z-dropdown);
+    gap: 28px;
+  }
+
+  .contact-hero__stage {
+    position: absolute;
+    top: 0;
+    right: max(0px, (100% - var(--container)) / 2);
+    width: min(61.11%, 880px);
+    height: 700px;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+    mask-image: linear-gradient(to right, var(--color-canvas-clear), var(--color-canvas) 48px);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 }

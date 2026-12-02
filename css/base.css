@@ -279,6 +279,13 @@ button {
   text-wrap: balance;
 }
 
+/* Заголовки карточек и вопросы FAQ: без одного слова на последней строке */
+h3,
+h4,
+.faq__q {
+  text-wrap: balance;
+}
+
 .section-title__line--indent {
   padding-left: var(--space-xl);
   color: var(--color-teal-text);
@@ -289,7 +296,7 @@ button {
 }
 
 @media screen and (min-width: 768px) {
-  .section-title__line--indent { padding-left: var(--space-3xl); }
+  .section-title__line--indent { padding-left: var(--space-2xl); }
   .section-title--short-indent .section-title__line--indent { padding-left: var(--space-xl); }
 }
 
@@ -328,21 +335,6 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
-}
-
-/* =========================================================
-   Единая обработка всех фото. Силу менять только в токенах --photo-filter*. */
-
-main img[src*="assets/img/"] {
-  filter: var(--photo-filter);
-}
-
-main .hero__photo img,
-main .svc-hero__stage img,
-main .about-hero__stage img,
-main .careers-hero__stage img,
-main .contact-hero__stage img {
-  filter: var(--photo-filter-hero);
 }
 
 /* =========================================================
