@@ -71,7 +71,7 @@ npm run preview  # serve dist/ locally
 npm run check    # automatic test of all pages (EN and DE) at 320–1440 px, see below
 ```
 
-`npm run check` rebuilds the site and opens every page in headless Chrome at 320, 375, 768, 1024 and 1440 px, in English and German, in these states: first visit with the cookie banner, cookie settings, mobile menu, and the Contact form with errors. It reports anything sticking out of the screen, horizontal scroll, console and network errors, broken images and links, duplicate ids, buttons without a name, missing `alt`, and headings that leave a single word on the last line. Errors fail the run; widow words are warnings.
+`npm run check` rebuilds the site, verifies that header, mobile menu, cookie banner and footer are identical on all English pages, and opens every page in headless Chrome at 320, 375, 768, 1024 and 1440 px, in English and German, in these states: first visit with the cookie banner, cookie settings, mobile menu, and the Contact form with errors. It reports anything sticking out of the screen, horizontal scroll, console and network errors, broken images and links, duplicate ids, buttons without a name, missing `alt`, and headings that leave a single word on the last line. Errors fail the run; widow words are warnings.
 
 Checks (Chrome is used from `CHROME_PATH`, default is the macOS install):
 
