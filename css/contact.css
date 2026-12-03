@@ -1,8 +1,6 @@
 /* =========================================================
-   Contact — секции страницы
-   States: Error, Sending, Not sent — классы ставит js/contact.js
-   Mobile-first: base 375 → 768 (tablet) → 1200 (desktop)
-   Final CTA на этой странице нет.
+   Contact
+   Mobile-first: 375 → 768 (tablet) → 1200 (desktop)
    ========================================================= */
 
 /* ---------- Page hero ---------- */
@@ -33,7 +31,7 @@
 .contact-hero__stage {
   position: relative;
   height: 320px;
-  margin-inline: calc(-1 * var(--gutter)); /* до краёв экрана, как hero на Home */
+  margin-inline: calc(-1 * var(--gutter));
   overflow: hidden;
 }
 
@@ -41,16 +39,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  clip-path: inset(1px 0 1px 1px); /* край фото не просвечивает тонкой линией из-под градиента */
+  clip-path: inset(1px 0 1px 1px);
 }
 
-/* Растушёвка фото в фон слева и сверху */
 .contact-hero__stage::before,
 .contact-hero__stage::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  z-index: var(--z-raised); /* градиенты поверх фото */
+  z-index: var(--z-raised);
 }
 
 .contact-hero__stage::before {
@@ -157,7 +154,6 @@
   resize: none;
 }
 
-/* Select: нативный, стрелка — иконка поверх */
 .field__select {
   position: relative;
 }
@@ -186,13 +182,11 @@
   color: var(--color-danger);
 }
 
-/* Error: рамка 2 px status/delay */
 .field.is-error .field__control {
   border-width: 2px;
   border-color: var(--color-danger);
 }
 
-/* Checkbox: общий компонент, свои только ошибка и ссылка */
 .lead-form__consent.is-error .checkbox__box {
   border-width: 2px;
   border-color: var(--color-danger);
@@ -239,12 +233,10 @@
   color: var(--color-navy);
 }
 
-/* Pill: на mobile во всю ширину, текст слева, круг справа */
 .lead-form__submit {
   justify-content: space-between;
 }
 
-/* Sending: вместо стрелки — loader (крутит общий .pill.is-loading .icon) */
 .lead-form__icon-loader,
 .pill.is-loading .lead-form__icon-arrow {
   display: none;
@@ -254,7 +246,6 @@
   display: block;
 }
 
-/* After you send */
 .after-send {
   display: flex;
   flex-direction: column;
@@ -275,7 +266,6 @@
   border-top: 1px solid var(--color-line);
 }
 
-/* Manager panel — тёмная панель (footer navy); на mobile она первая */
 .manager {
   order: -1;
   display: flex;
@@ -407,7 +397,6 @@
   gap: var(--space-2xs);
 }
 
-/* Trust row: Verified carrier */
 .trust {
   display: flex;
   flex-direction: column;
@@ -485,14 +474,12 @@
 
 /* ---------- Desktop ---------- */
 
-/* Tablet: менеджер слева (узкая колонка), форма справа */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .contact-form-section { flex-direction: row; align-items: flex-start; gap: var(--space-xl); }
   .contact-form-section__main { flex: 1 1 0; min-width: 0; gap: var(--space-xl); }
   .manager { order: 0; flex-shrink: 0; width: 300px; padding: var(--space-lg); border-radius: var(--radius-2xl); }
   .manager__photo { border-radius: var(--radius-xl); }
   .lead-form { border-radius: var(--radius-xl); }
-  /* Узкая колонка формы: поля встают друг под друга, когда вдвоём не помещаются */
   .lead-form__row { flex-wrap: wrap; }
   .lead-form__row .field { flex-basis: 200px; }
 }
@@ -595,7 +582,6 @@
   }
 }
 
-/* Desktop: раскладка как у hero Careers и Services — текст сверху, фото крупное, на 61% ширины и заходит под текст */
 @media screen and (min-width: 1200px) {
   .contact-hero {
     position: relative;

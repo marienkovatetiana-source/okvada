@@ -1,6 +1,5 @@
 /* =========================================================
    Thank you
-   Вне рабочих часов — те же стили
    ========================================================= */
 
 .ty {
@@ -29,7 +28,6 @@
   gap: var(--space-md);
 }
 
-/* Круг с галочкой 56 */
 .ty__check {
   display: inline-flex;
   align-items: center;
@@ -46,7 +44,6 @@
   height: 26px;
 }
 
-/* Заголовок: H3 24 mobile → H1 56 desktop, строки без зазора и без отступа */
 .ty__title {
   display: flex;
   flex-direction: column;
@@ -104,7 +101,6 @@
   border-top: 1px solid var(--color-line);
 }
 
-/* Текущий шаг: линия 3 px яркого teal */
 .ty-next__step--current {
   border-top: 3px solid var(--color-teal);
 }
@@ -194,7 +190,6 @@
 
 /* ---------- Desktop ---------- */
 
-/* Tablet: основной блок | менеджер, карточки «пока ждёте» в ряд */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .ty { gap: var(--space-2xl); }
   .ty__top { flex-direction: row; align-items: flex-start; gap: var(--space-xl); }

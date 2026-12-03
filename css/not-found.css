@@ -1,6 +1,5 @@
 /* =========================================================
    404
-   Фото фоном. Mobile: текст, под ним status card. Desktop: текст | status card
    ========================================================= */
 
 .nf {
@@ -17,7 +16,6 @@
   min-width: 0;
 }
 
-/* «404»: H1 56 mobile → Display/Hero 160 desktop */
 .nf__code {
   font-family: var(--font-heading);
   font-weight: var(--weight-bold);
@@ -26,7 +24,6 @@
   letter-spacing: var(--tracking-tight);
 }
 
-/* Mobile: кнопки на всю ширину, стрелка справа */
 .nf__actions {
   display: flex;
   flex-direction: column;
@@ -56,7 +53,6 @@
   text-decoration: underline;
 }
 
-/* Зона нажатия 44 px — невидимо */
 .nf__links a::after {
   content: "";
   position: absolute;
@@ -114,7 +110,6 @@ main .nf__photo img {
   gap: var(--space-xs);
 }
 
-/* Красная точка 8 px — status/delay */
 .nf__status-top::before {
   content: "";
   flex-shrink: 0;
@@ -126,7 +121,6 @@ main .nf__photo img {
 
 /* ---------- Desktop ---------- */
 
-/* Tablet: фото | текст */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .nf { flex-direction: row; align-items: center; gap: var(--space-2xl); }
   .nf__content { flex: 1 1 0; }
@@ -167,7 +161,6 @@ main .nf__photo img {
   }
 }
 
-/* Телефон: между строками ссылок место под зоны нажатия */
 @media screen and (max-width: 767px) {
   .nf__links {
     row-gap: var(--space-lg);

@@ -1,6 +1,4 @@
-// Header, мобильное меню, cookie banner / settings и footer повторяются в каждой странице.
-// Проверяет, что они не разошлись между английскими страницами (эталон — index.html).
-// Немецкие страницы собираются из английских, поэтому отдельно не сравниваются.
+// Проверяет, что общие блоки (header, меню, cookie, footer) совпадают на всех страницах
 import { readFileSync } from 'node:fs';
 
 const PAGES = ['index', 'about', 'services', 'careers', 'contact', 'thank-you', 'legal', 'terms', 'privacy', '404'];
@@ -11,9 +9,7 @@ const BLOCKS = {
   footer: /<footer[\s\S]*?<\/footer>/,
 };
 
-// Допустимые различия: активный пункт меню, якорь на своей странице, пути 404 (от корня сайта), комментарии и пробелы
 const normalize = (html, page) => html
-  // на своей странице ссылка «careers.html#apply» записана короче: «#apply»
   .replaceAll(`href="${page}.html#`, 'href="#')
   .replace(/<!--[\s\S]*?-->/g, '')
   .replace(/ is-active/g, '')

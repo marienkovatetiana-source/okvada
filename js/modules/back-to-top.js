@@ -28,7 +28,6 @@ export function updateBackToTop() {
   const isShown = scrolledScreen && !bannerOpen;
 
   backToTop.classList.toggle('is-visible', isShown);
-  // Скрытой кнопке цвет не нужен — не измеряем блоки зря
   if (!isShown) return;
   const dark = isOverDark();
   backToTop.classList.toggle('arrow-circle--filled', dark);

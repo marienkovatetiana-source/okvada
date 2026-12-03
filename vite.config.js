@@ -2,11 +2,10 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { copyFileSync } from 'node:fs';
 
-// Мульти-страничный сайт: каждая html — отдельная точка входа.
 const pages = ['index', 'about', 'services', 'careers', 'contact', 'thank-you', 'legal', 'terms', 'privacy', '404'];
-// Немецкие страницы (собирает npm run de)
 const dePages = pages;
 
+// Файлы с постоянными адресами копируются в dist/ как есть
 const FIXED_FILES = ['robots.txt', 'sitemap.xml', 'assets/og-image.png', 'assets/apple-touch-icon.png'];
 const copyFixedFiles = () => ({
   name: 'copy-fixed-files',

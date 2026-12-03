@@ -1,5 +1,4 @@
-// Собирает немецкие страницы de/*.html из английских и словаря tools/de.json.
-// Запуск: npm run de (входит и в npm run build). Файлы в de/ и sitemap.xml руками не править — они перезаписываются.
+// Собирает de/*.html и sitemap.xml из английских страниц и словаря tools/de.json
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
@@ -19,7 +18,6 @@ function tr(value) {
 }
 
 const local = (url) => url.replace(/^(assets|css|js)\//, '../$1/');
-// Ссылки на ещё не переведённые страницы ведут на английские
 const pageLink = (url) => {
   const m = url.match(/^([\w-]+)\.html(.*)$/);
   return m && !pages.includes(m[1]) ? `../${url}` : url;
@@ -41,7 +39,7 @@ function attrs(tag) {
 function build(page) {
   const source = readFileSync(new URL(`${page}.html`, root), 'utf8');
   const parts = source.split(/(<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/);
-  let inH1 = false; // в h1 ключ «h1:Текст» важнее общего перевода того же слова
+  let inH1 = false;
   let html = parts.map((part, i) => {
     if (i % 2 === 0) return inH1 && `h1:${norm(part)}` in dict ? dict[`h1:${norm(part)}`] : tr(part);
     if (part.startsWith('<h1')) inH1 = true;
@@ -56,7 +54,6 @@ function build(page) {
     .replace('<html lang="en">', '<html lang="de">')
     .replace(`<link rel="canonical" href="${SITE}${path}">`, `<link rel="canonical" href="${SITE}de/${path}">`)
     .replace(`property="og:url" content="${SITE}${path}"`, `property="og:url" content="${SITE}de/${path}"`)
-    // переключатель: выбран DE
     .replace('<span data-lang-current>EN</span>', '<span data-lang-current>DE</span>')
     .replace(/aria-checked="(true|false)" data-lang-option="(EN|DE)"/g, (a, b, code) => `aria-checked="${code === 'DE'}" data-lang-option="${code}"`)
     .replace('<option value="DE">', '<option value="DE" selected>');
@@ -65,7 +62,6 @@ function build(page) {
   writeFileSync(new URL(`de/${page}.html`, root), html);
 }
 
-// sitemap.xml: обе версии с взаимными hreflang. thank-you и 404 закрыты от поиска (noindex в EN).
 function buildSitemap() {
   const urls = pages.filter((p) => !['thank-you', '404'].includes(p)).flatMap((page) => {
     const path = page === 'index' ? '' : `${page}.html`;

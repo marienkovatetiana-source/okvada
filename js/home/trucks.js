@@ -23,7 +23,6 @@ function measure(points) {
   return { lengths, total };
 }
 
-// Возвращает { x, y, segment } для доли пути progress
 function pointAt(points, info, progress) {
   let distance = progress * info.total;
   for (let i = 0; i < info.lengths.length; i += 1) {
@@ -45,7 +44,6 @@ const trucks = [...document.querySelectorAll('[data-truck]')].map((el) => {
 
 /* ---------- Карточка маршрута: синхронно с грузовиком ---------- */
 
-// Километры от Гамбурга до городов коридора t.cities (пример)
 const KM = [0, 412, 638, 684, 989, 1454];
 
 const routeFill = document.querySelector('[data-route-fill]');
@@ -62,24 +60,20 @@ function updateRouteCard(state) {
   routeHandle.style.left = `calc(5px + ${percent})`;
 
   const passed = t.cities[state.t >= 1 ? state.segment + 1 : state.segment];
-  // Без «DONE»: так строка вместе с ETA влезает в одну линию на телефоне
   routeDone.textContent = `${passed} · ${Math.round(km)} KM`;
   routeEta.textContent = share >= 0.999 ? t.arrived : t.eta;
 }
 
 /* ---------- Цикл анимации: идёт, только пока карта или карточка на экране ---------- */
 
-const TRIP = 24000;  // 24 с от Гамбурга до Лиона
-const STOP = 2500;   // пауза в Лионе
+const TRIP = 24000;
+const STOP = 2500;
 let startTime = null;
 let frame = null;
-// Что из карт сейчас видно
 const visible = new Set();
 
 const mapOf = (truck) => truck.el.ownerSVGElement;
 
-// Карточка маршрута повторяет грузовик той географической карты, что показана:
-// у desktop и mobile карт разные координаты. У скрытой через display карты нет прямоугольников.
 function cardTruck() {
   const mobile = trucks.find((truck) => truck.el.dataset.truck === 'mobile');
   if (mobile && mapOf(mobile).getClientRects().length) return mobile;

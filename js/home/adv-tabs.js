@@ -32,7 +32,6 @@ if (adv) {
   function render(index) {
     const data = t.advantages[index];
     panel.classList.add('is-switching');
-    // При быстром переключении выполняется только последняя замена текста
     clearTimeout(renderTimer);
     renderTimer = setTimeout(() => {
       title.innerHTML = data.title.map((line) => `<span>${line}</span>`).join('');
@@ -54,18 +53,15 @@ if (adv) {
     });
     panel.setAttribute('aria-labelledby', tabs[current].id);
     render(current);
-    // выбор вручную останавливает автопрокрутку
     if (byUser) stopAutoplay();
   }
 
-  // Стоп: таб/стрелка или конец круга. Прогресс-линия заполнена.
   function stopAutoplay() {
     adv.classList.remove('is-paused');
     adv.classList.add('is-stopped');
     toggle.setAttribute('aria-label', t.play);
   }
 
-  // Пауза пользователем: линия замирает, Play виден постоянно
   function pauseAutoplay() {
     adv.classList.add('is-paused');
     toggle.setAttribute('aria-label', t.play);
@@ -74,10 +70,9 @@ if (adv) {
   function playAutoplay() {
     toggle.setAttribute('aria-label', t.pause);
     if (adv.classList.contains('is-paused')) {
-      adv.classList.remove('is-paused'); // продолжаем с того же места
+      adv.classList.remove('is-paused');
       return;
     }
-    // после остановки — новый круг с текущего таба
     stepsDone = 0;
     adv.classList.remove('is-stopped');
     const bar = tabs[current].querySelector('.tab__progress');
@@ -93,7 +88,6 @@ if (adv) {
       return;
     }
     pauseAutoplay();
-    // Mobile: Pause мелькает ~1 с, потом остаётся Play
     if (isTouch) {
       toggle.classList.add('is-flash');
       clearTimeout(flashTimer);
@@ -101,12 +95,11 @@ if (adv) {
     }
   }
 
-  // Конец CSS-анимации прогресса = переход к следующему табу.
   tabs.forEach((tab) => {
     tab.querySelector('.tab__progress').addEventListener('animationend', () => {
       stepsDone += 1;
       if (stepsDone >= tabs.length) {
-        stopAutoplay(); // один полный круг — и стоп (WCAG 2.2.2)
+        stopAutoplay();
         return;
       }
       select(current + 1, false);
@@ -114,7 +107,6 @@ if (adv) {
 
     tab.addEventListener('click', () => select(Number(tab.dataset.advTab), true));
 
-    // Стрелки клавиатуры внутри tablist
     tab.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       const next = current + (event.key === 'ArrowRight' ? 1 : -1);
@@ -140,7 +132,6 @@ if (adv) {
     }, { passive: true });
   });
 
-  // Высота текста у вкладок разная: держим самую большую, чтобы страница не прыгала.
   function lockPanelHeight() {
     const probe = panel.cloneNode(true);
     probe.removeAttribute('id');
@@ -164,15 +155,12 @@ if (adv) {
   adv.querySelector('[data-adv-next]').addEventListener('click', () => select(current + 1, true));
 
   if (reduceMotion) {
-    // Без движения: автолистания нет, табы только по клику — кнопка не нужна
     stopAutoplay();
     toggle.hidden = true;
   } else {
-    // Клик по кнопке или по фото (на телефоне кнопка не видна до тапа)
     photoStage.addEventListener('click', toggleAutoplay);
   }
 
-  // Автопрокрутка стартует, только когда секция видна
   if ('IntersectionObserver' in window) {
     adv.classList.add('is-offscreen');
     const advObserver = new IntersectionObserver((entries) => {

@@ -1,8 +1,6 @@
 /* =========================================================
-   Contact — Lead form
-   Форма ничего не отправляет:
-   submit → проверка → Error  или  Sending 1,5 с → thank-you.html.
-   Демо «не отправлено»: #fail в адресе → Form alert + «Try again».
+   Contact: форма заявки (проверка полей и состояния).
+   Данные никуда не отправляются.
    ========================================================= */
 
 import { t } from './i18n.js';
@@ -44,7 +42,6 @@ if (leadForm) {
     setFieldError(emailInput, emailError);
     setConsentError(consentError);
 
-    // Фокус на первое поле с ошибкой
     const firstInvalid = [
       companyError && companyInput,
       emailError && emailInput,
@@ -86,7 +83,6 @@ if (leadForm) {
     }, SENDING_TIME);
   });
 
-  // Ошибка снимается, как только поле исправлено
   companyInput.addEventListener('input', () => {
     if (companyInput.value.trim() !== '') setFieldError(companyInput, false);
   });

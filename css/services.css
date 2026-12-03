@@ -1,9 +1,8 @@
 /* =========================================================
-   Services — секции страницы
-   Mobile-first: base 375 → 768 (tablet) → 1200 (desktop)
+   Services
+   Mobile-first: 375 → 768 (tablet) → 1200 (desktop)
    ========================================================= */
 
-/* Отступы секций Services — токены: mobile 32 / 48, tablet 64 / 64, desktop 96 / 96 */
 .svc-section {
   padding-top: var(--section-top);
   padding-bottom: var(--section-bottom);
@@ -12,7 +11,6 @@
 .svc-section[id] {
   scroll-margin-top: var(--header-h);
 }
-
 
 /* =========================================================
    Page hero
@@ -45,7 +43,7 @@
 .svc-hero__stage {
   position: relative;
   height: 320px;
-  margin-inline: calc(-1 * var(--gutter)); /* до краёв экрана, как hero на Home */
+  margin-inline: calc(-1 * var(--gutter));
   overflow: hidden;
 }
 
@@ -53,17 +51,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 65%; /* низкая рамка на mobile: кабина и колёса в кадре */
-  clip-path: inset(1px 0 1px 1px); /* край фото не просвечивает тонкой линией из-под градиента */
+  object-position: center 65%;
+  clip-path: inset(1px 0 1px 1px);
 }
 
-/* Растушёвка фото в фон слева и сверху */
 .svc-hero__stage::before,
 .svc-hero__stage::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  z-index: var(--z-raised); /* градиенты поверх фото */
+  z-index: var(--z-raised);
 }
 
 .svc-hero__stage::before {
@@ -85,8 +82,6 @@
   bottom: var(--space-md);
   z-index: var(--z-raised);
 }
-
-/* Оглавление страницы: 01–05 */
 
 .svc-index {
   display: flex;
@@ -191,8 +186,6 @@
   gap: 20px;
 }
 
-/* Таблица характеристик */
-
 .specs {
   width: 100%;
 }
@@ -224,7 +217,7 @@
 
   .svc-chapter__title {
     flex-shrink: 0;
-    width: 312px; /* строки заголовков («One trailer type,», «from 1 pallet.») не переносятся */
+    width: 312px;
   }
 
   .svc-chapter__photo {
@@ -239,7 +232,6 @@
   }
 }
 
-/* Tablet: глава услуги — заголовок сверху, фото | текст */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .svc-chapter {
     display: grid;
@@ -319,7 +311,6 @@
   }
 }
 
-/* Tablet: цифры флота 2×2 — в 4 колонки «EURO 6» и «2.5 yrs» слипались */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .svc-stats { grid-template-columns: repeat(2, 1fr); }
 }
@@ -351,11 +342,9 @@
   }
 }
 
-/* Tablet: Fleet — заголовок | лид */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .svc-hero__inner { padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
   .svc-fleet { padding-top: var(--section-top); }
-  /* Заголовок над лидом: в колонке 320 px строка «Mercedes-Benz trucks.» переносилась */
   .svc-fleet__head { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
   .svc-fleet__lead { width: auto; }
   .svc-fleet__photo { height: 440px; border-radius: var(--radius-xl); }
@@ -384,7 +373,6 @@
   object-fit: cover;
 }
 
-/* Фото приглушено: плашки с временем и GPS важнее */
 .svc-safety__photo::after {
   content: "";
   position: absolute;
@@ -420,7 +408,6 @@
   color: var(--color-ink-muted);
 }
 
-/* Зелёная точка «в пути, по графику» */
 .status-card__top::before {
   content: "";
   flex-shrink: 0;
@@ -509,7 +496,6 @@
   gap: var(--space-sm);
 }
 
-/* Mobile: заголовок → карта 32 (section/heading-mobile) */
 @media screen and (max-width: 767px) {
   .svc-transit__title { margin-bottom: 20px; }
 }
@@ -524,7 +510,6 @@
 .svc-transit__title .section-title {
   gap: var(--space-sm);
 }
-
 
 .corridor {
   position: relative;
@@ -546,7 +531,6 @@
   white-space: nowrap;
 }
 
-/* Mobile-карта 343×240, сцена по центру */
 .corridor--mobile {
   height: 240px;
 }
@@ -570,7 +554,6 @@
   top: 42.11px;
 }
 
-/* Desktop-карта 560×480 */
 .corridor--desktop {
   display: none;
   flex-shrink: 0;
@@ -589,13 +572,10 @@
   top: 71.4px;
 }
 
-/* Лид и сноска — только с tablet */
 .svc-transit__lead,
 .svc-transit__note {
   display: none;
 }
-
-/* Таблица. Mobile: строки «маршрут — срок», без км и шапки */
 
 .transit-table table {
   width: 100%;
@@ -666,7 +646,6 @@
     display: block;
   }
 
-  /* Обычная таблица в карточке */
   .transit-table {
     overflow: hidden;
     border: 1px solid var(--color-line);
@@ -717,7 +696,6 @@
   }
 }
 
-/* Tablet: карта по центру над таблицей */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .corridor--desktop { align-self: center; }
 }
@@ -776,7 +754,6 @@
   color: var(--color-teal-text);
 }
 
-/* Зона нажатия 44 px — невидимая, вёрстку не сдвигает */
 .faq__show-all::after {
   content: "";
   position: absolute;
@@ -805,7 +782,6 @@
   }
 }
 
-/* Desktop: раскладка как у hero на Home — текст сверху, фото крупное, на 61% ширины и заходит под текст */
 @media screen and (min-width: 1200px) {
   .svc-hero {
     position: relative;
@@ -836,8 +812,6 @@
   }
 }
 
-
-/* Телефон: между телефоном и почтой место под две зоны нажатия по 44 px */
 @media screen and (max-width: 767px) {
   .sales-contact {
     gap: var(--space-lg);

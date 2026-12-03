@@ -24,7 +24,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Полоса под системной панелью телефона (safe area) */
 body::before {
   content: "";
   position: fixed;
@@ -69,7 +68,6 @@ button {
   cursor: pointer;
 }
 
-/* Видимый фокус для клавиатуры */
 :focus-visible {
   outline: 2px solid var(--color-teal);
   outline-offset: 3px;
@@ -109,8 +107,6 @@ button {
   padding-bottom: var(--section-bottom);
 }
 
-/* Page hero внутренних страниц (Services, About, Careers, Contact):
-   32 / 48 mobile, 64 / 96 desktop */
 .page-hero {
   padding-top: var(--section-top);
   padding-bottom: var(--section-bottom);
@@ -122,8 +118,6 @@ button {
   }
 }
 
-/* Системные страницы (Thank you, Legal, Terms, Privacy): 32 / 48 mobile, 64 / 128 desktop.
-   404: 64 / 64 mobile, 128 / 128 desktop */
 .page-system {
   padding-top: var(--section-mobile-top);
   padding-bottom: var(--section-mobile-bottom);
@@ -151,7 +145,7 @@ button {
 /* ---------- Text styles ----------
    Mobile-first: мобильный размер, desktop — в media */
 
-.t-display {          /* Display/Hero 40 → 72 */
+.t-display {
   font-family: var(--font-heading);
   font-weight: var(--weight-bold);
   font-size: var(--text-display-mobile);
@@ -159,7 +153,7 @@ button {
   letter-spacing: var(--tracking-tight);
 }
 
-.t-display-72 {       /* Display/72 */
+.t-display-72 {
   font-family: var(--font-heading);
   font-weight: var(--weight-bold);
   font-size: var(--text-h2);
@@ -167,7 +161,7 @@ button {
   letter-spacing: var(--tracking-tight);
 }
 
-.t-h1 {               /* Heading/H2 44 → Heading/H1 56 */
+.t-h1 {
   font-family: var(--font-heading);
   font-weight: var(--weight-bold);
   font-size: var(--text-h2);
@@ -175,7 +169,7 @@ button {
   letter-spacing: var(--tracking-tight);
 }
 
-.t-h2 {               /* Heading/H3 24 → Heading/H2 44 */
+.t-h2 {
   font-family: var(--font-heading);
   font-weight: var(--weight-semibold);
   font-size: var(--text-h3);
@@ -183,7 +177,7 @@ button {
   letter-spacing: var(--tracking-tight);
 }
 
-.t-h3 {               /* Heading/H3 24 */
+.t-h3 {
   font-family: var(--font-heading);
   font-weight: var(--weight-semibold);
   font-size: var(--text-h3);
@@ -191,31 +185,31 @@ button {
   letter-spacing: var(--tracking-tight);
 }
 
-.t-h4 {               /* Heading/H4 20 */
+.t-h4 {
   font-family: var(--font-heading);
   font-weight: var(--weight-semibold);
   font-size: var(--text-lead);
   line-height: var(--lh-heading);
 }
 
-.t-body-l { font-size: var(--text-body); line-height: var(--lh-body); }   /* Body/M 16 → Body/L 20 */
-.t-body-m { font-size: var(--text-body); line-height: var(--lh-body); }   /* Body/M 16 */
-.t-body-s { font-size: var(--text-small); line-height: var(--lh-body); }   /* Body/S 14 */
+.t-body-l { font-size: var(--text-body); line-height: var(--lh-body); }
+.t-body-m { font-size: var(--text-body); line-height: var(--lh-body); }
+.t-body-s { font-size: var(--text-small); line-height: var(--lh-body); }
 
-.t-label-m {          /* Label/M 14 */
+.t-label-m {
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   line-height: var(--lh-label);
 }
 
-.t-data {             /* Data/12 Mono Bold */
+.t-data {
   font-family: var(--font-mono);
   font-weight: var(--weight-bold);
   font-size: var(--text-data);
   line-height: var(--lh-label);
 }
 
-.t-button {           /* Button/M 16 */
+.t-button {
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
   line-height: var(--lh-ui);
@@ -232,7 +226,6 @@ button {
   .t-body-l { font-size: var(--text-lead); }
 }
 
-/* Tablet 768–1199: промежуточные размеры текста */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .t-display { font-size: var(--text-h1); }
   .t-display-72 { font-size: var(--text-h1); }
@@ -279,7 +272,6 @@ button {
   text-wrap: balance;
 }
 
-/* Заголовки карточек и вопросы FAQ: без одного слова на последней строке */
 h3,
 h4,
 .faq__q {
@@ -341,7 +333,7 @@ h4,
    Перекрытие секций (desktop ≥ 1200, только без reduced-motion)
    Секция с data-overlap «приклеивается» (position: sticky) и стоит на месте,
    пока следующая секция наезжает на неё. Высоту секции в --stick-h пишет
-   js/main.js: если секция выше экрана, она держится нижним краем (top отрицательный),
+   скрипт: если секция выше экрана, она держится нижним краем (top отрицательный),
    чтобы её низ можно было увидеть до перекрытия.
    ========================================================= */
 
@@ -363,11 +355,9 @@ h4,
   }
 }
 
-/* Немецкий: длинные составные слова переносятся, а не распирают блоки */
 :lang(de) body { hyphens: auto; }
 :lang(de) .footer__col-title { hyphens: manual; white-space: nowrap; }
 
-/* Фокус на main ставит скрипт (после настроек cookie), рамка вокруг всей страницы не нужна */
 main:focus {
   outline: none;
 }

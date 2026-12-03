@@ -1,3 +1,4 @@
+// Полностраничные скриншоты для README: node tools/screenshots.mjs
 import puppeteer from 'puppeteer-core';
 
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -12,14 +13,12 @@ for (const size of sizes) {
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   for (const name of pages) {
     await page.goto(`${BASE}/${name}.html`, { waitUntil: 'networkidle0' });
-    // Прокрутка вниз, чтобы подгрузились lazy-картинки и сработал reveal
     await page.evaluate(async () => {
       document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
       for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
       window.scrollTo(0, 0);
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible', 'is-in'));
     });
-    // Плашка cookie и кнопка Back to top в кадр не нужны
     await page.addStyleTag({ content: '.cookie, .cookie-banner, .back-to-top { display: none !important; }' });
     await new Promise((r) => setTimeout(r, 700));
     await page.screenshot({ path: `docs/screenshots/${name}-${size.name}.webp`, type: 'webp', quality: 80, fullPage: true });

@@ -1,8 +1,6 @@
 /* =========================================================
-   Careers — секции страницы
-   Mobile-first: base 375 → 768 (tablet) → 1200 (desktop)
-   Final CTA на этой странице нет: финал — тёмная секция Apply.
-   FAQ-аккордеон — общий (components.css + main.js).
+   Careers
+   Mobile-first: 375 → 768 (tablet) → 1200 (desktop)
    ========================================================= */
 
 /* ---------- Page hero ---------- */
@@ -33,7 +31,7 @@
 .careers-hero__stage {
   position: relative;
   height: 320px;
-  margin-inline: calc(-1 * var(--gutter)); /* до краёв экрана, как hero на Home */
+  margin-inline: calc(-1 * var(--gutter));
   overflow: hidden;
 }
 
@@ -41,16 +39,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  clip-path: inset(1px 0 1px 1px); /* край фото не просвечивает тонкой линией из-под градиента */
+  clip-path: inset(1px 0 1px 1px);
 }
 
-/* Растушёвка фото в фон слева и сверху */
 .careers-hero__stage::before,
 .careers-hero__stage::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  z-index: var(--z-raised); /* градиенты поверх фото */
+  z-index: var(--z-raised);
 }
 
 .careers-hero__stage::before {
@@ -115,7 +112,6 @@
   gap: var(--space-lg);
 }
 
-/* Фото + плашка «Salary day», заходящая за нижний край фото */
 .offer__stage {
   position: relative;
   display: flex;
@@ -149,8 +145,6 @@
   color: var(--color-surface);
 }
 
-/* Mobile/tablet: горизонтальная прокрутка карточек «лесенкой»,
-   следующая карточка выглядывает справа */
 .benefits {
   display: flex;
   align-items: flex-start;
@@ -200,7 +194,6 @@
 
 /* ---------- Visa & relocation ---------- */
 
-/* Mobile: вертикальная линия слева */
 .visa-step {
   position: relative;
   display: flex;
@@ -307,7 +300,6 @@
   color: var(--color-on-navy-muted);
 }
 
-/* Heading/H1 56 → Display/96 */
 .apply__title {
   display: flex;
   flex-direction: column;
@@ -340,7 +332,6 @@
   color: var(--color-teal);
 }
 
-/* Превью чата с ботом */
 .chat {
   display: flex;
   flex-direction: column;
@@ -444,9 +435,7 @@
   }
 }
 
-/* Tablet: карточки сеткой 3 × 2 вместо ленты, Apply — текст | чат */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
-  /* 4 колонки узки для крупных цифр («2.5 yrs» переносилось) */
   .numbers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .benefits {
@@ -467,13 +456,11 @@
   }
   .chat { max-width: none; }
 
-  /* Visa: горизонтальный таймлайн, 4 колонки */
   .visa-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
   .visa-step { padding: 28px 0 0; border-left: 0; border-top: 2px solid var(--color-navy); }
   .visa-step::before { left: 0; top: -11px; }
   .visa-step--last { border-top-color: var(--color-teal); }
 
-  /* Requirements: фото | список */
   .req { flex-direction: row; align-items: center; gap: var(--space-xl); }
   .req__photo { flex-shrink: 0; width: 44%; height: 480px; border-radius: var(--radius-xl); }
   .req__content { flex: 1 1 0; min-width: 0; }
@@ -542,7 +529,6 @@
     width: 282px;
   }
 
-  /* What we offer: фото слева, сетка 2 × 3 справа */
   .offer {
     flex-direction: row;
     align-items: flex-start;
@@ -601,7 +587,6 @@
     font-size: var(--text-body);
   }
 
-  /* Visa: горизонтальная линия сверху, 4 колонки */
   .visa-steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -623,7 +608,6 @@
     border-top-color: var(--color-teal);
   }
 
-  /* Requirements: фото | список */
   .req {
     flex-direction: row;
     align-items: center;
@@ -642,7 +626,6 @@
     min-width: 0;
   }
 
-  /* Apply: текст | превью чата */
   .apply__inner {
     flex-direction: row;
     align-items: center;
@@ -679,7 +662,6 @@
     white-space: nowrap;
   }
 
-  /* Other roles: заголовок | текст 480 */
   .roles {
     flex-direction: row;
     align-items: center;
@@ -711,7 +693,6 @@
   }
 }
 
-/* Desktop: раскладка как у hero на Home — текст сверху, фото крупное, на 61% ширины и заходит под текст */
 @media screen and (min-width: 1200px) {
   .careers-hero {
     position: relative;

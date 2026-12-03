@@ -1,6 +1,4 @@
-// Legal notice / Terms of carriage / Privacy policy: блок «On this page».
-// Desktop — список ссылок (активный пункт подсвечен), mobile — нативный select, переход к пункту.
-
+// Legal / Terms / Privacy: блок «On this page»
 const tocLinks = document.querySelectorAll('[data-toc-link]');
 const tocSelect = document.querySelector('[data-toc-select]');
 
@@ -34,7 +32,6 @@ if (tocSelect) {
   });
 }
 
-// Открыли страницу сразу с якорем (например, privacy.html#cookies)
 if (location.hash && document.getElementById(location.hash.slice(1))) {
   setActive(location.hash.slice(1));
 }

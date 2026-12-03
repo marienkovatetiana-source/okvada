@@ -7,6 +7,7 @@
 <meta name="description" content="The page you are looking for has moved or no longer exists.">
 <meta name="robots" content="noindex, follow">
 <script>
+  // GitHub Pages отдаёт этот 404 и для несуществующих адресов в de/, где пути css/ ломаются.
   if (/\/de\/[^/]*$/.test(location.pathname) && !location.pathname.endsWith('404.html')) location.replace('404.html');
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">

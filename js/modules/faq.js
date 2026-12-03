@@ -23,7 +23,6 @@ if (faq) {
     moreBtn.addEventListener('click', () => {
       morePanel.hidden = false;
       moreBtn.hidden = true;
-      // Фокус на первый показанный вопрос, чтобы клавиатура не потерялась
       morePanel.querySelector('.faq__btn').focus();
     });
   }

@@ -7,7 +7,6 @@ const cookieBanner = document.querySelector('[data-cookie-banner]');
 const cookieSettings = document.querySelector('[data-cookie-settings]');
 const analyticsBox = document.querySelector('[data-consent-analytics]');
 const COOKIE_KEY = 'okvada-consent';
-// Откуда открыли настройки — туда вернётся фокус после закрытия
 let opener = null;
 
 function readConsent() {
@@ -22,7 +21,6 @@ function saveConsent(value) {
   try {
     localStorage.setItem(COOKIE_KEY, value);
   } catch (error) {
-    // хранилище недоступно — просто закрываем баннер
   }
 }
 
@@ -45,7 +43,6 @@ function closeCookieSettings() {
 function restoreFocus() {
   const bannerGone = cookieBanner && cookieBanner.contains(opener)
     && !cookieBanner.classList.contains('is-open');
-  // Кнопка, открывшая окно, исчезла вместе с баннером — фокус на содержимое страницы
   if (opener && opener !== document.body && !bannerGone) {
     opener.focus({ preventScroll: true });
     return;
@@ -58,7 +55,6 @@ function restoreFocus() {
 
 if (cookieBanner) {
   if (!readConsent()) {
-    // Показываем при первом визите с небольшой задержкой
     setTimeout(() => {
       cookieBanner.classList.add('is-open');
       updateBackToTop();

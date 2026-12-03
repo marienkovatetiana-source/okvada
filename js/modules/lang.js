@@ -24,7 +24,6 @@ if (lang) {
     focusOption(checkedIndex());
   };
 
-  // Переход на ту же страницу другого языка: корень — EN, папка de/ — DE
   const pageLang = document.documentElement.lang.toUpperCase();
   const goToLang = (code) => {
     if (code === pageLang) return;
@@ -56,7 +55,6 @@ if (lang) {
     });
   });
 
-  // Клавиатура: стрелки, Home / End, Esc; Tab закрывает меню
   lang.addEventListener('keydown', (event) => {
     const { key } = event;
 

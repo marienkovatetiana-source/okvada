@@ -1,3 +1,4 @@
+// Автопроверка сайта: npm run check
 import puppeteer from 'puppeteer-core';
 import { preview } from 'vite';
 import { existsSync, readFileSync } from 'node:fs';
@@ -20,7 +21,6 @@ const add = (map, key, where) => {
   map.get(key).add(where);
 };
 
-// Внутри страницы: проверки, которые не зависят от ширины
 function pageChecks() {
   const res = { dupIds: [], noName: [], noAlt: [], noSize: [], noLang: !document.documentElement.lang, noTitle: !document.title.trim() };
   const seen = new Set();
@@ -40,7 +40,6 @@ function pageChecks() {
   return res;
 }
 
-// Внутри страницы: что выходит за край экрана / ломается (в нужном контейнере состояния)
 function layoutChecks(scopeSelector) {
   const vw = document.documentElement.clientWidth;
   const out = { scroll: document.documentElement.scrollWidth > vw + 1 ? `${document.documentElement.scrollWidth}>${vw}` : '', outside: [], widows: [], broken: [] };
@@ -68,7 +67,6 @@ function layoutChecks(scopeSelector) {
     document.querySelectorAll('img').forEach((img) => {
       if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) out.broken.push(img.getAttribute('src'));
     });
-    // Висящее слово: строка заголовка, которая сама перенеслась, и на последней строке одно слово
     const lastLineWords = (el) => {
       const words = [];
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -96,7 +94,7 @@ function layoutChecks(scopeSelector) {
 }
 
 async function openPage(page, url, fresh) {
-  await page.evaluateOnNewDocument((f) => { if (f) { try { localStorage.clear(); } catch (e) { /* нет доступа */ } } }, fresh);
+  await page.evaluateOnNewDocument((f) => { if (f) { try { localStorage.clear(); } catch (e) { /* storage unavailable */ } } }, fresh);
   await page.goto(url, { waitUntil: 'networkidle0' });
   await page.evaluate(() => {
     document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
@@ -108,7 +106,6 @@ async function openPage(page, url, fresh) {
 for (const lang of LANGS) {
   for (const name of PAGES) {
     const path = `${lang}${name}.html`;
-    // 1. Проверки страницы и ссылок (один раз)
     const page = await browser.newPage();
     const logs = [];
     page.on('console', (m) => { if (m.type() === 'error') logs.push(m.text()); });
@@ -136,7 +133,6 @@ for (const lang of LANGS) {
     }
     await page.close();
 
-    // 2. Матрица ширина × состояние
     for (const width of WIDTHS) {
       const p = await browser.newPage();
       await p.setViewport({ width, height: 900 });
@@ -148,13 +144,11 @@ for (const lang of LANGS) {
         o.widows.forEach((w) => add(warns, `Висящее слово в «${w}»`, where));
       };
 
-      // а) первый заход: cookie-баннер открыт
       await openPage(p, `${BASE}/${path}`, true);
       report(await p.evaluate(layoutChecks, null), 'страница');
       const bannerOpen = await p.$('[data-cookie-banner]');
       if (bannerOpen) report(await p.evaluate(layoutChecks, '[data-cookie-banner]'), 'cookie-баннер');
 
-      // б) настройки cookie
       const settingsBtn = await p.$('[data-cookie-settings-open]');
       if (settingsBtn) {
         await p.evaluate(() => document.querySelector('[data-cookie-banner] [data-cookie-settings-open]:not([style*="none"])')?.click() || document.querySelector('[data-cookie-settings-open]')?.click());
@@ -164,7 +158,6 @@ for (const lang of LANGS) {
         await new Promise((r) => setTimeout(r, 500));
       }
 
-      // в) мобильное меню (только на ширине меню-бургера)
       if (width < 1200) {
         await p.evaluate(() => document.querySelector('[data-menu-open]')?.click());
         await new Promise((r) => setTimeout(r, 500));
@@ -172,7 +165,6 @@ for (const lang of LANGS) {
         await p.evaluate(() => document.querySelector('[data-menu-close]')?.click());
       }
 
-      // г) форма Contact: пустая отправка → ошибки
       if (name === 'contact') {
         await p.evaluate(() => document.querySelector('[data-lead-form]')?.requestSubmit());
         await new Promise((r) => setTimeout(r, 400));

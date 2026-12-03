@@ -1,6 +1,5 @@
 /* =========================================================
-   Okvada — design tokens
-   Светлая тема везде (решение проекта), поэтому одна палитра.
+   Design tokens
    ========================================================= */
 
 :root {
@@ -76,11 +75,12 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
 
-  --section-desktop: 96px;          /* section/desktop — сверху и снизу */
-  --section-mobile-top: 32px;       /* section/mobile-top */
-  --section-mobile-bottom: 48px;    /* section/mobile-bottom */
-  --section-heading-desktop: 56px;  /* section/heading-desktop — заголовок → контент */
-  --section-heading-mobile: 32px;   /* section/heading-mobile */
+  /* Отступы секций */
+  --section-desktop: 96px;          /* сверху и снизу */
+  --section-mobile-top: 32px;       
+  --section-mobile-bottom: 48px;    
+  --section-heading-desktop: 56px;  /* заголовок → контент */
+  --section-heading-mobile: 32px;   
   --section-system: 128px;          /* системные страницы снизу, 404 сверху и снизу (desktop) */
 
   /* Рабочие значения: mobile по умолчанию, desktop — в media ниже */
@@ -88,10 +88,11 @@
   --section-bottom: var(--section-mobile-bottom);
   --section-heading: var(--section-heading-mobile);
 
+  /* Контейнер и поля */
   --container-content: 1184px;
   --gutter-desktop: 128px;
   --gutter-mobile: 16px;
-  --gutter-tablet: 40px;            /* gutter/tablet */
+  --gutter-tablet: 40px;            
 
   /* Ширина блоков с текстом */
   --measure-lg: 568px;
@@ -101,6 +102,7 @@
   --gutter: var(--gutter-mobile);
   --container: calc(var(--container-content) + 2 * var(--gutter-desktop)); /* 1440 */
 
+  /* Размер контролов — Media toggle */
   --size-control-lg: 56px;
   --size-hit: 44px;                 /* минимальная зона нажатия */
 
@@ -111,7 +113,7 @@
   --radius-2xl: 20px;
   --radius-full: 999px;
 
-  /* ---------- Shadow (2) ---------- */
+  /* ---------- Shadow ---------- */
   --shadow-raised: 0 6px 20px rgba(13, 26, 51, 0.14);  /* плашки на фото, карточки, меню */
   --shadow-up: 0 -4px 24px rgba(11, 37, 69, 0.12);     /* cookie-панель, bottom sheet */
 

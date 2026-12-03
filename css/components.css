@@ -64,7 +64,6 @@
   color: var(--color-surface);
 }
 
-/* Кнопка-стрелка сама по себе (карусели) */
 button.arrow-circle:hover,
 button.arrow-circle:focus-visible {
   background-color: var(--color-navy);
@@ -74,15 +73,14 @@ button.arrow-circle:focus-visible {
 
 /* ---------- Back to top ----------
    Arrow circle Up 48, fixed справа внизу: 16 mobile / 32 desktop.
-   Navy на светлом, --filled над тёмным блоком и футером (класс ставит js/main.js).
+   Navy на светлом, --filled над тёмным блоком и футером.
    Появляется после одного экрана скролла, скрыт при открытом cookie-баннере. */
 
-/* .back-to-top.arrow-circle — сильнее, чем button.arrow-circle { position: relative } */
 .back-to-top.arrow-circle {
   position: fixed;
   right: max(var(--space-md), env(safe-area-inset-right, 0px));
   bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
-  z-index: var(--z-float); /* под cookie-баннером и меню */
+  z-index: var(--z-float);
   opacity: 0;
   visibility: hidden;
   cursor: pointer;
@@ -115,7 +113,6 @@ button.arrow-circle:focus-visible {
     bottom: var(--space-xl);
   }
 
-  /* Contact: кнопка только на mobile */
   .back-to-top--mobile-only.arrow-circle {
     display: none;
   }
@@ -135,7 +132,6 @@ button.arrow-circle:focus-visible {
   color: var(--color-navy);
 }
 
-/* Кнопка-стрелка 40 px: зона нажатия 44 px невидимо, вёрстка не сдвигается */
 button.arrow-circle {
   position: relative;
 }
@@ -150,7 +146,6 @@ button.arrow-circle::after {
   transform: translate(-50%, -50%);
 }
 
-/* Одиночные текстовые ссылки и кнопки: зона нажатия 44 px невидимо */
 .logo,
 .faq__btn,
 .breadcrumbs__item a,
@@ -187,7 +182,6 @@ button.arrow-circle::after {
   transform: translateY(-50%);
 }
 
-/* Зона нажатия 44 px — невидимо, без изменения размера (визуально 40) */
 .link-arrow::after {
   content: "";
   position: absolute;
@@ -213,7 +207,6 @@ button.arrow-circle::after {
   transform: translateX(4px);
 }
 
-/* Подпись ссылки со стрелкой: hover = teal-text (на светлом) */
 .link-arrow:hover {
   color: var(--color-teal-text);
 }
@@ -246,7 +239,6 @@ button.arrow-circle::after {
   color: var(--color-navy);
 }
 
-/* Hover основной кнопки: заливка teal, текст navy, кружок navy со стрелкой teal, стрелка +4 px */
 .pill:hover {
   background-color: var(--color-teal);
   border-color: var(--color-teal);
@@ -278,7 +270,6 @@ button.arrow-circle::after {
   color: var(--color-surface);
 }
 
-/* Hover второстепенной: инверсия (fill navy, текст белый), кружок teal */
 .pill--outline:hover {
   background-color: var(--color-navy);
   border-color: var(--color-navy);
@@ -299,7 +290,6 @@ button.arrow-circle::after {
   width: 100%;
 }
 
-/* Disabled: aria-disabled (кнопка остаётся в фокусе, пояснение — через aria-describedby) или атрибут disabled */
 .pill[aria-disabled="true"],
 .pill:disabled,
 .pill[aria-disabled="true"]:hover,
@@ -321,7 +311,6 @@ button.arrow-circle::after {
   transform: none;
 }
 
-/* Loading: лоадер в круге стрелки */
 .pill .pill__loading {
   display: none;
 }
@@ -377,13 +366,11 @@ button.arrow-circle::after {
     transform var(--duration) var(--ease);
 }
 
-/* Спрятан, пока на экране первая секция (после прокрутки) */
 .header.is-away {
   box-shadow: none;
   transform: translateY(calc(-100% - env(safe-area-inset-top, 0px)));
 }
 
-/* Home: прозрачный над hero, после hero — surface + тень */
 .page-home .header {
   background-color: transparent;
   border-bottom-color: transparent;
@@ -410,8 +397,6 @@ button.arrow-circle::after {
   align-items: center;
 }
 
-/* Логотип (временный): assets/img/logo-alt-swirl.svg — светлый фон,
-   logo-alt-swirl-light.svg — тёмный фон. Пропорции берутся из width/height у img. */
 .logo__img {
   display: block;
   height: 32px;
@@ -460,9 +445,6 @@ button.arrow-circle::after {
     padding-block: var(--space-lg);
   }
 
-  /* Логотип шире прежней заглушки на 21 px (133.6 против 112.7).
-     Отрицательный отступ возвращает меню на прежнее место при space-between.
-     Убрать или пересчитать, когда утвердят финальный логотип. */
   .header .logo {
     margin-right: -21px;
   }
@@ -483,7 +465,6 @@ button.arrow-circle::after {
       transform var(--duration) var(--ease);
   }
 
-  /* Подчёркивание — только у активного пункта */
   .nav__link::after {
     content: "";
     position: absolute;
@@ -501,7 +482,6 @@ button.arrow-circle::after {
     transform: scaleX(1);
   }
 
-  /* Активный пункт: текст teal-text + линия teal 2 px. Hover отличается: текст teal-text и лёгкое увеличение, без линии */
   .nav__link:hover,
   .nav__link.is-active {
     color: var(--color-teal-text);
@@ -600,7 +580,6 @@ button.arrow-circle::after {
   opacity: 1;
   visibility: visible;
   transform: none;
-  /* visibility меняется сразу, иначе focus() не сработает */
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 
@@ -680,7 +659,6 @@ button.arrow-circle::after {
 .mobile-menu.is-open {
   transform: none;
   visibility: visible;
-  /* visibility меняется сразу, иначе focus() не сработает */
   transition: transform var(--duration-slow) var(--ease);
 }
 
@@ -802,7 +780,6 @@ button.arrow-circle::after {
 }
 
 @media screen and (min-width: 768px) {
-  /* Tablet: тот же компонент как боковая панель 400 px */
   .mobile-menu {
     left: auto;
     bottom: 0;
@@ -834,7 +811,6 @@ button.arrow-circle::after {
   margin-bottom: var(--space-lg);
 }
 
-/* Ссылка на главную: flex убирает зазор под картинкой, ширина — по логотипу */
 .footer__brand .logo {
   display: flex;
   width: fit-content;
@@ -884,7 +860,6 @@ button.arrow-circle::after {
   line-height: var(--lh-ui);
 }
 
-/* Mobile: аккордеон */
 .footer__toggle {
   display: flex;
   align-items: center;
@@ -960,7 +935,6 @@ button.arrow-circle::after {
   gap: var(--space-sm);
 }
 
-/* Tablet: футер как на десктопе, компания сверху, колонки ссылок в ряд */
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .footer { padding-block: var(--space-2xl); }
   .footer__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xl); }
@@ -1105,7 +1079,7 @@ button.arrow-circle::after {
 
 .cookie-banner__actions {
   display: flex;
-  flex-wrap: wrap; /* на узком экране (320–389, особенно немецкий текст) вторая кнопка переходит на новую строку, а не выходит за край */
+  flex-wrap: wrap;
   gap: var(--space-xs);
 }
 
@@ -1151,7 +1125,6 @@ button.arrow-circle::after {
     padding-left: var(--space-lg);
   }
 
-  /* Ссылка «Settings» стоит по центру ряда кнопок, а не у верхнего края (перебиваем align-self у .text-btn) */
   .cookie-banner__settings--desktop {
     align-self: center;
     margin-right: var(--space-xs);
@@ -1275,7 +1248,6 @@ button.arrow-circle::after {
   color: var(--color-navy);
 }
 
-/* Checkbox */
 .checkbox {
   display: inline-flex;
   align-items: flex-start;
@@ -1395,13 +1367,13 @@ button.arrow-circle::after {
   }
 }
 
-/* Блокировка прокрутки страницы под меню и модалками */
 .is-locked {
   overflow: hidden;
 }
 
 /* =========================================================
    Final CTA — на всех страницах, кроме Contact
+  
    ========================================================= */
 
 /* ---------- Final CTA (shared) ---------- */
@@ -1574,7 +1546,7 @@ button.arrow-circle::after {
   color: var(--color-ink-muted);
 }
 
-/* ---------- Chip: точка + подпись ---------- */
+/* ---------- Chip: точка + подпись (Services, About) ---------- */
 
 .chip {
   display: inline-flex;
@@ -1609,6 +1581,7 @@ button.arrow-circle::after {
 
 /* =========================================================
    Proof / Certificates — тёмная панель с печатями
+   Home (Proof) и About (Certificates)
    ========================================================= */
 
 .proof__inner {
@@ -1694,7 +1667,6 @@ button.arrow-circle::after {
 
 .cert__text { min-width: 0; }
 
-/* Узкие телефоны (320): статус может переноситься, строка не выпирает */
 @media screen and (max-width: 359px) {
   .cert { flex-wrap: wrap; }
   .cert__status { white-space: normal; }
@@ -1775,11 +1747,8 @@ button.arrow-circle::after {
 }
 
 /* =========================================================
-   FAQ-аккордеон
+   FAQ-аккордеон (Services, Careers)
    ========================================================= */
-
-/* Accordion item: вся строка — кнопка (aria-expanded),
-   открыть можно несколько вопросов сразу */
 
 .faq {
   display: flex;
@@ -1842,7 +1811,6 @@ button.arrow-circle::after {
   display: block;
 }
 
-/* Закрытый раздел футера на телефоне не получает фокус с клавиатуры */
 .footer__panel {
   visibility: hidden;
   transition: grid-template-rows var(--duration) var(--ease), visibility var(--duration);
@@ -1861,13 +1829,11 @@ button.arrow-circle::after {
 
 /* ---------- Зоны нажатия на телефоне ---------- */
 
-/* Короткая крошка «Home»: зона 44 px и по ширине */
 .breadcrumbs__item a::after {
   right: auto;
   width: max(100%, var(--size-hit));
 }
 
-/* Переключатели и ссылка в окне cookie */
 .consent-row .checkbox,
 .sheet p a {
   position: relative;
@@ -1885,7 +1851,6 @@ button.arrow-circle::after {
 }
 
 @media screen and (max-width: 767px) {
-  /* Карточки с одной ссылкой нажимаются целиком */
   .service-row,
   .office,
   .ty-card {
@@ -1912,8 +1877,6 @@ button.arrow-circle::after {
   }
 }
 
-/* Подсказка горизонтальной прокрутки: линия прогресса, только телефон
-   (Careers «What you get», Home «Client stories») */
 .scroll-hint {
   position: relative;
   height: 2px;
@@ -1940,7 +1903,6 @@ button.arrow-circle::after {
   }
 }
 
-/* «Settings» в cookie-баннере: зона нажатия 44 px невидимо */
 .cookie-banner .text-btn {
   position: relative;
 }

@@ -87,12 +87,13 @@ index.html, services.html, about.html, ...   pages
 css/        tokens, base, components and one stylesheet per page
 js/         main.js (shared) and home.js import from modules/ and home/; i18n.js holds all script strings
 assets/     icons sprite, fonts, images, map graphics
-docs/       design decisions, token notes, component states (in Russian)
+tools/      German page generator, automated checks, screenshots
+docs/       screenshots
 ```
 
 ## Publishing
 
-A push to `main` runs `.github/workflows/pages.yml`: it builds the site and deploys `dist/` to GitHub Pages (repository setting Pages → Source = GitHub Actions). Only the built site is published, not the sources or `docs/`.
+A push to `main` runs `.github/workflows/pages.yml`: it builds the site and deploys `dist/` to GitHub Pages (repository setting Pages → Source = GitHub Actions). Only the built site is published, not the sources.
 
 ## Notes
 

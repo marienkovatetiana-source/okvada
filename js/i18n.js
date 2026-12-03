@@ -9,12 +9,9 @@ const STRINGS = {
     retry: 'Try again',
     play: 'Play',
     pause: 'Pause',
-    // Города коридора и карточка маршрута (пример)
     cities: ['HAMBURG', 'KÖLN', 'ANTWERPEN', 'BRUXELLES', 'PARIS', 'LYON'],
     eta: 'ETA THU 14:30',
     arrived: 'ARRIVED THU 14:30',
-    // Live-статусы: truck — машина и маршрут (на телефоне только это), note — добавка на широком экране.
-    // short — своя короткая строка там, где без note не обойтись
     statuses: [
       { truck: 'Truck 23 · Hamburg → Lyon', note: 'on time' },
       { truck: 'Truck 41 · Kaunas → Köln', note: 'loading' },

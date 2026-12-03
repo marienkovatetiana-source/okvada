@@ -1,4 +1,4 @@
-
+// Thank you: вариант «вне рабочих часов», адрес thank-you.html#outside-hours
 function showOutsideHours() {
   const isClosed = location.hash === '#outside-hours';
 

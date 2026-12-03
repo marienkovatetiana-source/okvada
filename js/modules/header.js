@@ -7,7 +7,6 @@ const secondSection = document.querySelectorAll('main > section')[1];
 
 function updateHeader() {
   const atTop = window.scrollY <= 8;
-  // Страницы из одной секции (Legal, 404 и т. п.) — header виден всегда.
   const pastFirst = !secondSection
     || secondSection.getBoundingClientRect().top <= header.offsetHeight;
   const isShown = atTop || pastFirst;
