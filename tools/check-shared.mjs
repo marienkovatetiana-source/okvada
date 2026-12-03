@@ -19,7 +19,7 @@ const normalize = (html, page) => html
   .replace(/\s+/g, ' ')
   .trim();
 
-const read = (page) => readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8');
+const read = (page) => readFileSync(new URL(`../src/${page}.html`, import.meta.url), 'utf8');
 
 function checkShared() {
   const problems = [];

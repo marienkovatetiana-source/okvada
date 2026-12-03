@@ -1,8 +1,8 @@
 // Собирает de/*.html и sitemap.xml из английских страниц и словаря tools/de.json
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const root = new URL('..', import.meta.url);
-const dict = JSON.parse(readFileSync(new URL('tools/de.json', root), 'utf8'));
+const root = new URL('../src/', import.meta.url);
+const dict = JSON.parse(readFileSync(new URL('de.json', import.meta.url), 'utf8'));
 export const pages = ['index', 'about', 'services', 'careers', 'contact', 'thank-you', 'legal', 'terms', 'privacy', '404'];
 const SITE = 'https://marienkovatetiana-source.github.io/okvada/';
 const missing = new Set();
