@@ -29,10 +29,14 @@ function checkShared() {
     Object.entries(BLOCKS).forEach(([name, pattern]) => {
       const expected = normalize(base.match(pattern)?.[0] ?? '', page);
       const actual = normalize(html.match(pattern)?.[0] ?? '', page);
-      if (expected && expected === actual) return;
+      if (!expected || !actual) {
+        problems.push(`${page}.html: ${name} — блок не найден в ${expected ? `${page}.html` : 'index.html'}`);
+        return;
+      }
+      if (expected === actual) return;
       let i = 0;
-      while (expected[i] === actual[i]) i += 1;
-      problems.push(`${page}.html: ${name} отличается от index.html\n     index: …${expected.slice(i - 40, i + 60)}\n     ${page}: …${actual.slice(i - 40, i + 60)}`);
+      while (i < expected.length && expected[i] === actual[i]) i += 1;
+      problems.push(`${page}.html: ${name} отличается от index.html\n     index: …${expected.slice(Math.max(0, i - 40), i + 60)}\n     ${page}: …${actual.slice(Math.max(0, i - 40), i + 60)}`);
     });
   });
   return problems;

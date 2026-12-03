@@ -68,7 +68,8 @@ function updateRouteCard(state) {
 
 const TRIP = 24000;
 const STOP = 2500;
-let startTime = null;
+let travelled = 0;
+let lastTime = null;
 let frame = null;
 const visible = new Set();
 
@@ -95,8 +96,9 @@ function updateRunning() {
 }
 
 function animateTrucks(now) {
-  if (startTime === null) startTime = now;
-  const elapsed = (now - startTime) % (TRIP + STOP);
+  if (lastTime !== null) travelled += now - lastTime;
+  lastTime = now;
+  const elapsed = travelled % (TRIP + STOP);
   const progress = Math.min(elapsed / TRIP, 1);
   const source = cardTruck();
 
@@ -115,6 +117,7 @@ function setRunning(isRunning) {
   } else if (!isRunning && frame !== null) {
     cancelAnimationFrame(frame);
     frame = null;
+    lastTime = null;
   }
 }
 

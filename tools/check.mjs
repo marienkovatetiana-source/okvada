@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PAGES = ['index', 'services', 'about', 'careers', 'contact', 'thank-you', 'legal', 'terms', 'privacy', '404'];
 const LANGS = ['', 'de/'];
-const WIDTHS = [320, 375, 768, 1024, 1440];
+const WIDTHS = [320, 375, 768, 1024, 1199, 1200, 1440, 1920];
 const DIST = resolve(import.meta.dirname, '../dist');
 
 const server = await preview({ preview: { port: 4179, strictPort: true, open: false } });
@@ -151,7 +151,10 @@ for (const lang of LANGS) {
 
       const settingsBtn = await p.$('[data-cookie-settings-open]');
       if (settingsBtn) {
-        await p.evaluate(() => document.querySelector('[data-cookie-banner] [data-cookie-settings-open]:not([style*="none"])')?.click() || document.querySelector('[data-cookie-settings-open]')?.click());
+        await p.evaluate(() => {
+          const buttons = [...document.querySelectorAll('[data-cookie-settings-open]')];
+          (buttons.find((b) => b.closest('[data-cookie-banner]') && b.getClientRects().length) || buttons[0]).click();
+        });
         await new Promise((r) => setTimeout(r, 500));
         report(await p.evaluate(layoutChecks, '[data-cookie-settings]'), 'настройки cookie');
         await p.evaluate(() => document.querySelector('[data-cookie-settings] [data-cookie-choice="reject"]')?.click());

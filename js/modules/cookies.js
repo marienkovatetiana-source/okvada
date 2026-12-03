@@ -81,6 +81,7 @@ if (cookieBanner) {
     });
   });
 
+  cookieSettings.tabIndex = -1;
   cookieSettings.querySelector('[data-cookie-settings-close]').addEventListener('click', closeCookieSettings);
   cookieSettings.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeCookieSettings();

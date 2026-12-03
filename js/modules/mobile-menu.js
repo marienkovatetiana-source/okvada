@@ -25,6 +25,7 @@ function closeMenu() {
 }
 
 if (menu) {
+  menu.tabIndex = -1;
   openBtn.addEventListener('click', openMenu);
   closeBtn.addEventListener('click', closeMenu);
   menu.addEventListener('keydown', (event) => {

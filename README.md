@@ -40,21 +40,21 @@ Home, Services, About, Careers, Contact, Thank you, Legal notice, Terms of carri
 
 ## Result
 
-- 10 pages, about 7,200 lines of CSS and 800 lines of JS, no runtime dependencies (Lighthouse and puppeteer-core are dev-only tools).
-- Home loads about 11 kB of gzipped CSS and 5 kB of gzipped JS, before images and fonts.
+- 10 pages, about 7,600 lines of CSS and 1,200 lines of JS, no runtime dependencies (Lighthouse and puppeteer-core are dev-only tools).
+- Home loads about 12.5 kB of gzipped CSS and 7.7 kB of gzipped JS, before images and fonts.
 - Fonts are self-hosted (five woff2 files, about 117 kB) and photos are WebP with two sizes each.
 - Page heights were compared at 375 and 1440 after each change, so edits do not shift the layout.
-- **Lighthouse** (2 Dec 2026, production build served with `npm run preview`, headless Chrome):
+- **Lighthouse** (3 Dec 2026, production build served with `npm run preview`, headless Chrome, median of three runs):
 
 | Page | Mobile performance | Desktop performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| Home | 90 | 100 | 100 (97 desktop*) | 100 | 100 |
-| Services | 95 | 100 | 100 | 100 | 100 |
-| About | 97 | 100 | 100 | 100 | 100 |
-| Careers | 95 | 100 | 100 | 100 | 100 |
-| Contact | 92 | 100 | 100 | 100 | 100 |
+| Home | 96 | 100 | 100 (97 desktop*) | 100 | 100 |
+| Services | 97 | 100 | 100 | 100 | 100 |
+| About | 96 | 100 | 100 | 100 | 100 |
+| Careers | 99 | 100 | 100 | 100 | 100 |
+| Contact | 96 | 100 | 100 | 100 | 100 |
 
-  Layout shift is 0 and blocking time is 0–10 ms on every page. Mobile LCP is 2.6–3.6 s on Lighthouse's simulated slow 4G. \* On desktop Home the audit caught the "What we carry" card stack in the middle of its dimming effect, where inactive rows are intentionally faded.
+  Layout shift is 0 and blocking time is 0 ms on every page. Mobile LCP is 2.3–2.9 s on Lighthouse's simulated slow 4G. \* On desktop Home the audit caught the "What we carry" card stack in the middle of its dimming effect, where inactive rows are intentionally faded.
 
 ## Stack
 
@@ -68,10 +68,10 @@ npm run dev      # development server
 npm run de       # rebuild the German pages in de/
 npm run build    # rebuild de/, then production build into dist/
 npm run preview  # serve dist/ locally
-npm run check    # automatic test of all pages (EN and DE) at 320–1440 px, see below
+npm run check    # automatic test of all pages (EN and DE) at 320–1920 px, see below
 ```
 
-`npm run check` rebuilds the site, verifies that header, mobile menu, cookie banner and footer are identical on all English pages, and opens every page in headless Chrome at 320, 375, 768, 1024 and 1440 px, in English and German, in these states: first visit with the cookie banner, cookie settings, mobile menu, and the Contact form with errors. It reports anything sticking out of the screen, horizontal scroll, console and network errors, broken images and links, duplicate ids, buttons without a name, missing `alt`, and headings that leave a single word on the last line. Errors fail the run; widow words are warnings.
+`npm run check` rebuilds the site, verifies that header, mobile menu, cookie banner and footer are identical on all English pages, and opens every page in headless Chrome at 320, 375, 768, 1024, 1199, 1200, 1440 and 1920 px, in English and German, in these states: first visit with the cookie banner, cookie settings, mobile menu, and the Contact form with errors. It reports anything sticking out of the screen, horizontal scroll, console and network errors, broken images and links, duplicate ids, buttons without a name, missing `alt`, and headings that leave a single word on the last line. Errors fail the run; widow words are warnings.
 
 Checks (Chrome is used from `CHROME_PATH`, default is the macOS install):
 
