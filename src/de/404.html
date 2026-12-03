@@ -8,7 +8,9 @@
 <meta name="robots" content="noindex, follow">
 <script>
   // GitHub Pages отдаёт этот 404 и для несуществующих адресов в de/, где пути css/ ломаются.
-  if (/\/de\/[^/]*$/.test(location.pathname) && !location.pathname.endsWith('404.html')) location.replace('404.html');
+  if (/\/de\//.test(location.pathname) && !/\/de\/(404\.html)?$/.test(location.pathname)) {
+    location.replace(location.pathname.replace(/\/de\/.*/, '/de/404.html'));
+  }
 </script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">

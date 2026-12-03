@@ -6,7 +6,7 @@ This is a real project for a real client. The repository keeps the original vers
 
 **My role:** UI design in Figma and front-end development, from layout to a working static site.
 
-**Live demo:** https://marienkovatetiana-source.github.io/okvada/
+**Live demo:** https://okvada.vercel.app/
 
 ## Screenshots
 
@@ -97,6 +97,8 @@ docs/       screenshots
 ## Publishing
 
 A push to `main` runs `.github/workflows/pages.yml`: it builds the site and deploys `dist/` to GitHub Pages (repository setting Pages → Source = GitHub Actions). Only the built site is published, not the sources.
+
+The live demo is hosted on Vercel, which runs the same `npm run build`. `vercel.json` adds the trailing slash to folder addresses such as `/de`.
 
 ## Notes
 

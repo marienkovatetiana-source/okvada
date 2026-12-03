@@ -17,10 +17,25 @@ const copyFixedFiles = () => ({
   },
 });
 
+// 404 открывается по любому несуществующему адресу, в том числе вложенному,
+// поэтому на хостинге ему нужен корень сайта. Локально пути остаются относительными.
+const siteRoot = process.env.VERCEL ? '/' : process.env.GITHUB_ACTIONS ? '/okvada/' : '';
+const rootFor404 = () => ({
+  name: 'root-for-404',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, { filename }) {
+      if (!siteRoot || !filename.endsWith('404.html')) return html;
+      const folder = filename.endsWith('de/404.html') ? 'de/' : '';
+      return html.replace('<link rel="icon"', `<base href="${siteRoot}${folder}">\n<link rel="icon"`);
+    },
+  },
+});
+
 export default defineConfig({
   root: src,
   base: './',
-  plugins: [copyFixedFiles()],
+  plugins: [rootFor404(), copyFixedFiles()],
   build: {
     outDir: dist,
     emptyOutDir: true,
