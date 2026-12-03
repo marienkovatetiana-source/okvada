@@ -1,11 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/about.html</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/services.html</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/careers.html</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/contact.html</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/legal.html</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/terms.html</loc></url>
-  <url><loc>https://marienkovatetiana-source.github.io/okvada/privacy.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/about.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/about.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/services.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/services.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/careers.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/careers.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/careers.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/careers.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/contact.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/contact.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/legal.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/legal.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/terms.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/terms.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://marienkovatetiana-source.github.io/okvada/de/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marienkovatetiana-source.github.io/okvada/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://marienkovatetiana-source.github.io/okvada/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marienkovatetiana-source.github.io/okvada/privacy.html"/>
+  </url>
 </urlset>

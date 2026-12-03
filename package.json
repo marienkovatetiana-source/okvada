@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node tools/build-de.mjs && vite build",
     "preview": "vite preview",
     "de": "node tools/build-de.mjs",
-    "check": "node tools/build-de.mjs && vite build && node tools/check.mjs"
+    "check": "npm run build && node tools/check.mjs"
   },
   "devDependencies": {
     "lighthouse": "^13.6.0",

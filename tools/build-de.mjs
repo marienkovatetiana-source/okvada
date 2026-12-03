@@ -1,5 +1,5 @@
 // Собирает немецкие страницы de/*.html из английских и словаря tools/de.json.
-// Запуск: npm run de. Файлы в de/ руками не править — они перезаписываются.
+// Запуск: npm run de (входит и в npm run build). Файлы в de/ и sitemap.xml руками не править — они перезаписываются.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
@@ -54,20 +54,30 @@ function build(page) {
   const path = page === 'index' ? '' : `${page}.html`;
   html = html
     .replace('<html lang="en">', '<html lang="de">')
-    .replace(`<link rel="canonical" href="${SITE}${path}">`, `<link rel="canonical" href="${SITE}de/${path}">\n<meta name="robots" content="noindex">`)
+    .replace(`<link rel="canonical" href="${SITE}${path}">`, `<link rel="canonical" href="${SITE}de/${path}">`)
     .replace(`property="og:url" content="${SITE}${path}"`, `property="og:url" content="${SITE}de/${path}"`)
     // переключатель: выбран DE
     .replace('<span data-lang-current>EN</span>', '<span data-lang-current>DE</span>')
     .replace(/aria-checked="(true|false)" data-lang-option="(EN|DE)"/g, (a, b, code) => `aria-checked="${code === 'DE'}" data-lang-option="${code}"`)
     .replace('<option value="DE">', '<option value="DE" selected>');
 
-  if (!html.includes('name="robots"')) html = html.replace('<head>', '<head>\n<meta name="robots" content="noindex">');
-
   mkdirSync(new URL('de/', root), { recursive: true });
   writeFileSync(new URL(`de/${page}.html`, root), html);
 }
 
+// sitemap.xml: обе версии с взаимными hreflang. thank-you и 404 закрыты от поиска (noindex в EN).
+function buildSitemap() {
+  const urls = pages.filter((p) => !['thank-you', '404'].includes(p)).flatMap((page) => {
+    const path = page === 'index' ? '' : `${page}.html`;
+    const alternates = [['en', path], ['de', `de/${path}`], ['x-default', path]]
+      .map(([code, p]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE}${p}"/>`).join('\n');
+    return [path, `de/${path}`].map((p) => `  <url>\n    <loc>${SITE}${p}</loc>\n${alternates}\n  </url>`);
+  });
+  writeFileSync(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+}
+
 pages.forEach(build);
+buildSitemap();
 if (missing.size) {
   console.log(`Нет перевода (${missing.size}):`);
   missing.forEach((s) => console.log(JSON.stringify(s)));
