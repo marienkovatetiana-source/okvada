@@ -5,6 +5,8 @@
    Демо «не отправлено»: #fail в адресе → Form alert + «Try again».
    ========================================================= */
 
+import { t } from './i18n.js';
+
 const leadForm = document.querySelector('[data-lead-form]');
 
 if (leadForm) {
@@ -63,7 +65,7 @@ if (leadForm) {
 
   function showFailed() {
     alertBox.hidden = false;
-    submitLabel.textContent = document.documentElement.lang === 'de' ? 'Erneut senden' : 'Try again';
+    submitLabel.textContent = t.retry;
   }
 
   leadForm.addEventListener('submit', (event) => {

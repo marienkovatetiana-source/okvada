@@ -366,3 +366,8 @@ h4,
 /* Немецкий: длинные составные слова переносятся, а не распирают блоки */
 :lang(de) body { hyphens: auto; }
 :lang(de) .footer__col-title { hyphens: manual; white-space: nowrap; }
+
+/* Фокус на main ставит скрипт (после настроек cookie), рамка вокруг всей страницы не нужна */
+main:focus {
+  outline: none;
+}

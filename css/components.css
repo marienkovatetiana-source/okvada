@@ -600,6 +600,8 @@ button.arrow-circle::after {
   opacity: 1;
   visibility: visible;
   transform: none;
+  /* visibility меняется сразу, иначе focus() не сработает */
+  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 
 .lang-menu__item {

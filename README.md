@@ -85,7 +85,7 @@ node tools/screenshots.mjs                                         # refresh doc
 ```
 index.html, services.html, about.html, ...   pages
 css/        tokens, base, components and one stylesheet per page
-js/         shared behaviour (main.js) and page scripts
+js/         main.js (shared) and home.js import from modules/ and home/; i18n.js holds all script strings
 assets/     icons sprite, fonts, images, map graphics
 docs/       design decisions, token notes, component states (in Russian)
 ```
