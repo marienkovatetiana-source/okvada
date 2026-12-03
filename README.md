@@ -66,7 +66,7 @@ Plain HTML, CSS and JavaScript. Vite is used only to bundle and minify; there is
 npm install
 npm run dev      # development server
 npm run de       # rebuild the German pages in de/
-npm run build    # production build into dist/
+npm run build    # rebuild de/, then production build into dist/
 npm run preview  # serve dist/ locally
 npm run check    # automatic test of all pages (EN and DE) at 320–1440 px, see below
 ```
@@ -89,6 +89,10 @@ js/         main.js (shared) and home.js import from modules/ and home/; i18n.js
 assets/     icons sprite, fonts, images, map graphics
 docs/       design decisions, token notes, component states (in Russian)
 ```
+
+## Publishing
+
+A push to `main` runs `.github/workflows/pages.yml`: it builds the site and deploys `dist/` to GitHub Pages (repository setting Pages → Source = GitHub Actions). Only the built site is published, not the sources or `docs/`.
 
 ## Notes
 

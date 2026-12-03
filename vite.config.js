@@ -7,16 +7,17 @@ const pages = ['index', 'about', 'services', 'careers', 'contact', 'thank-you', 
 // Немецкие страницы (собирает npm run de)
 const dePages = pages;
 
-const copyRootFiles = () => ({
-  name: 'copy-root-files',
+const FIXED_FILES = ['robots.txt', 'sitemap.xml', 'assets/og-image.png', 'assets/apple-touch-icon.png'];
+const copyFixedFiles = () => ({
+  name: 'copy-fixed-files',
   closeBundle() {
-    ['robots.txt', 'sitemap.xml'].forEach((f) => copyFileSync(resolve(import.meta.dirname, f), resolve(import.meta.dirname, 'dist', f)));
+    FIXED_FILES.forEach((f) => copyFileSync(resolve(import.meta.dirname, f), resolve(import.meta.dirname, 'dist', f)));
   },
 });
 
 export default defineConfig({
   base: './',
-  plugins: [copyRootFiles()],
+  plugins: [copyFixedFiles()],
   build: {
     rollupOptions: {
       input: Object.fromEntries([
